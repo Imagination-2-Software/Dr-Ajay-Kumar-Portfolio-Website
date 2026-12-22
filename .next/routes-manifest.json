@@ -90,6 +90,12 @@
       "namedRegex": "^/api/enquiries(?:/)?$"
     },
     {
+      "page": "/api/facebook-reels",
+      "regex": "^/api/facebook\\-reels(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/facebook\\-reels(?:/)?$"
+    },
+    {
       "page": "/api/feedback",
       "regex": "^/api/feedback(?:/)?$",
       "routeKeys": {},

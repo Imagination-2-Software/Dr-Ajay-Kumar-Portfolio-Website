@@ -9,6 +9,7 @@
   "/admin/page": "/admin",
   "/api/appointments/route": "/api/appointments",
   "/api/enquiries/route": "/api/enquiries",
+  "/api/facebook-reels/route": "/api/facebook-reels",
   "/api/feedback/route": "/api/feedback",
   "/appointment/page": "/appointment",
   "/case-study/page": "/case-study",

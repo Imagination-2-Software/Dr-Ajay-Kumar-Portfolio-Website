@@ -276,6 +276,16 @@ type RouteHandlerConfig<Route extends AppRouteHandlerRoutes = AppRouteHandlerRou
   type __Unused = __Check
 }
 
+// Validate ../../app/api/facebook-reels/route.ts
+{
+  type __IsExpected<Specific extends RouteHandlerConfig<"/api/facebook-reels">> = Specific
+  const handler = {} as typeof import("../../app/api/facebook-reels/route.js")
+  type __Check = __IsExpected<typeof handler>
+  
+  // @ts-ignore
+  type __Unused = __Check
+}
+
 // Validate ../../app/api/feedback/route.ts
 {
   type __IsExpected<Specific extends RouteHandlerConfig<"/api/feedback">> = Specific

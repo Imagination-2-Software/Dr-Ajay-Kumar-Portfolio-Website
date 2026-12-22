@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight, GraduationCap, MapPin, Phone, Mail } from "lucide-react";
 import HomeHero from "@/components/HomeHero";
 import StatsBar from "@/components/StatsBar";
-import DoctorIntroduction from "@/components/DoctorIntroduction";
+import FacebookReelsGallery from "@/components/FacebookReelsGallery";
 import Testimonials from "@/components/Testimonials";
 
 export const metadata: Metadata = {
@@ -33,7 +33,7 @@ export default function HomePage() {
     <>
       <HomeHero />
       <StatsBar />
-      <DoctorIntroduction />
+      <FacebookReelsGallery />
 
       {/* Qualifications Overview */}
       <section className="border-b border-slate-200/80 bg-[#faf9f6] py-16 sm:py-20">
