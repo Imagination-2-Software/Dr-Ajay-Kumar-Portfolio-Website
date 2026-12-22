@@ -1,0 +1,21 @@
+{
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/about/page": "/about",
+  "/achievements/page": "/achievements",
+  "/admin/appointments/page": "/admin/appointments",
+  "/admin/feedback/page": "/admin/feedback",
+  "/admin/login/page": "/admin/login",
+  "/admin/page": "/admin",
+  "/api/appointments/route": "/api/appointments",
+  "/api/enquiries/route": "/api/enquiries",
+  "/api/feedback/route": "/api/feedback",
+  "/appointment/page": "/appointment",
+  "/case-study/page": "/case-study",
+  "/contact/page": "/contact",
+  "/hospitals/page": "/hospitals",
+  "/page": "/",
+  "/qualifications/page": "/qualifications",
+  "/robots.txt/route": "/robots.txt",
+  "/sitemap.xml/route": "/sitemap.xml"
+}

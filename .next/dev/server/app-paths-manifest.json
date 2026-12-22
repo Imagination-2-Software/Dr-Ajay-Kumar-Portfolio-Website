@@ -1,0 +1,10 @@
+{
+  "/about/page": "app/about/page.js",
+  "/achievements/page": "app/achievements/page.js",
+  "/api/feedback/route": "app/api/feedback/route.js",
+  "/case-study/page": "app/case-study/page.js",
+  "/contact/page": "app/contact/page.js",
+  "/hospitals/page": "app/hospitals/page.js",
+  "/page": "app/page.js",
+  "/qualifications/page": "app/qualifications/page.js"
+}

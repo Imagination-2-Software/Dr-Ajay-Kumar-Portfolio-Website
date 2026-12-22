@@ -1,0 +1,22 @@
+{
+  "devFiles": [],
+  "ampDevFiles": [],
+  "polyfillFiles": [
+    "static/chunks/0cz1d0mv5g_q7.js"
+  ],
+  "lowPriorityFiles": [],
+  "rootMainFiles": [
+    "static/chunks/13vxc-opt4f2d.js",
+    "static/chunks/2m7z1zbibcxn9.js",
+    "static/chunks/0pfncm1yb2k3o.js",
+    "static/chunks/2v5duzmuoz0-y.js",
+    "static/chunks/turbopack-2lihmh2pdnr2x.js"
+  ],
+  "pages": {},
+  "ampFirstPages": [],
+  "rootMainFilesTree": {},
+  "pagesChunkGroupBootstrapParams": {
+    "/hospitals/page": {"otherChunks":["static/chunks/13vxc-opt4f2d.js","static/chunks/2m7z1zbibcxn9.js","static/chunks/0pfncm1yb2k3o.js","static/chunks/2v5duzmuoz0-y.js"],"runtimeModuleIds":[94553]}
+  },
+  "chunkLoadingGlobal": "TURBOPACK"
+}

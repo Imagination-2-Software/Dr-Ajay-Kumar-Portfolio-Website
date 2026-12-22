@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+:root {
+  --navy: #0a2240;
+  --royal: #14468c;
+  --teal: #0d7a72;
+  --ivory: #faf9f6;
+  --awareness-purple: #6b21a8;
+  --ink: #1e293b;
+  --muted: #475569;
+  --border: #e2e8f0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #ffffff;
+  color: var(--ink);
+  font-family: var(--font-sans), "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+.font-serif-display {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+.font-hindi {
+  font-family: var(--font-devanagari), var(--font-sans), sans-serif;
+}
+
+/* Leaflet map container fix */
+.leaflet-container {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  z-index: 1;
+}
