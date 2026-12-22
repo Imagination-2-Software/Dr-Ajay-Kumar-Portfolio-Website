@@ -1974,16 +1974,16 @@ function HomeHero() {
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                 "aria-hidden": "true",
-                                className: `pointer-events-none absolute right-0 bottom-0 left-0 z-10 overflow-hidden leading-none transition-all duration-900 ease-out ${activeSlide === 3 ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"}`,
+                                className: `pointer-events-none absolute right-0 bottom-0 left-0 z-10 overflow-hidden leading-none transition-all duration-900 ease-out ${activeSlide === 3 ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"}`,
                                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
                                     viewBox: "0 0 1440 120",
                                     fill: "none",
                                     xmlns: "http://www.w3.org/2000/svg",
-                                    className: "h-14 w-full sm:h-20 lg:h-24",
+                                    className: "h-16 w-full sm:h-22 lg:h-28",
                                     preserveAspectRatio: "none",
                                     children: [
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
-                                            d: "M0 40 C360 115, 980 110, 1440 20 L1440 120 L0 120 Z",
+                                            d: "M0 40 C360 110, 960 105, 1440 20 L1440 120 L0 120 Z",
                                             fill: "#D9ECFA"
                                         }, void 0, false, {
                                             fileName: "[project]/components/HomeHero.tsx",
@@ -1991,27 +1991,28 @@ function HomeHero() {
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
-                                            d: "M0 55 C400 120, 1020 105, 1440 35 L1440 120 L0 120 Z",
-                                            fill: "#1769C2"
+                                            d: "M0 55 C380 115, 980 108, 1440 36 L1440 120 L0 120 Z",
+                                            fill: "#1769C2",
+                                            fillOpacity: "0.85"
                                         }, void 0, false, {
                                             fileName: "[project]/components/HomeHero.tsx",
                                             lineNumber: 729,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
-                                            d: "M0 72 C440 125, 1060 105, 1440 52 L1440 120 L0 120 Z",
+                                            d: "M0 70 C420 118, 1020 108, 1440 52 L1440 120 L0 120 Z",
                                             fill: "#0754A6"
                                         }, void 0, false, {
                                             fileName: "[project]/components/HomeHero.tsx",
-                                            lineNumber: 733,
+                                            lineNumber: 734,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
-                                            d: "M0 90 C480 128, 1100 110, 1440 72 L1440 120 L0 120 Z",
+                                            d: "M0 86 C460 120, 1060 110, 1440 70 L1440 120 L0 120 Z",
                                             fill: "#06458B"
                                         }, void 0, false, {
                                             fileName: "[project]/components/HomeHero.tsx",
-                                            lineNumber: 737,
+                                            lineNumber: 738,
                                             columnNumber: 15
                                         }, this)
                                     ]
@@ -2048,7 +2049,7 @@ function HomeHero() {
                                                         className: "hidden h-px w-8 bg-[#0047ab]/40 sm:block"
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/HomeHero.tsx",
-                                                        lineNumber: 751,
+                                                        lineNumber: 752,
                                                         columnNumber: 19
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2058,33 +2059,33 @@ function HomeHero() {
                                                                 className: "h-4 w-4 text-purple-700"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/components/HomeHero.tsx",
-                                                                lineNumber: 753,
+                                                                lineNumber: 754,
                                                                 columnNumber: 21
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                                 children: "Cancer Awareness Mission"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/components/HomeHero.tsx",
-                                                                lineNumber: 754,
+                                                                lineNumber: 755,
                                                                 columnNumber: 21
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/components/HomeHero.tsx",
-                                                        lineNumber: 752,
+                                                        lineNumber: 753,
                                                         columnNumber: 19
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                         className: "h-px max-w-[120px] flex-1 bg-[#0047ab]/40"
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/HomeHero.tsx",
-                                                        lineNumber: 756,
+                                                        lineNumber: 757,
                                                         columnNumber: 19
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/components/HomeHero.tsx",
-                                                lineNumber: 750,
+                                                lineNumber: 751,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h1", {
@@ -2095,7 +2096,7 @@ function HomeHero() {
                                                         children: "Cancer Aware"
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/HomeHero.tsx",
-                                                        lineNumber: 759,
+                                                        lineNumber: 760,
                                                         columnNumber: 19
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2105,7 +2106,7 @@ function HomeHero() {
                                                                 children: "Bharat"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/components/HomeHero.tsx",
-                                                                lineNumber: 763,
+                                                                lineNumber: 764,
                                                                 columnNumber: 21
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2116,7 +2117,7 @@ function HomeHero() {
                                                                         className: "flex-1 bg-[#FF9933]"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/components/HomeHero.tsx",
-                                                                        lineNumber: 765,
+                                                                        lineNumber: 766,
                                                                         columnNumber: 23
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2125,37 +2126,37 @@ function HomeHero() {
                                                                             className: "h-2.5 w-2.5 rounded-full border border-[#000080]"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/components/HomeHero.tsx",
-                                                                            lineNumber: 767,
+                                                                            lineNumber: 768,
                                                                             columnNumber: 25
                                                                         }, this)
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/components/HomeHero.tsx",
-                                                                        lineNumber: 766,
+                                                                        lineNumber: 767,
                                                                         columnNumber: 23
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                                         className: "flex-1 bg-[#138808]"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/components/HomeHero.tsx",
-                                                                        lineNumber: 769,
+                                                                        lineNumber: 770,
                                                                         columnNumber: 23
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/components/HomeHero.tsx",
-                                                                lineNumber: 764,
+                                                                lineNumber: 765,
                                                                 columnNumber: 21
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/components/HomeHero.tsx",
-                                                        lineNumber: 762,
+                                                        lineNumber: 763,
                                                         columnNumber: 19
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/components/HomeHero.tsx",
-                                                lineNumber: 758,
+                                                lineNumber: 759,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2166,20 +2167,20 @@ function HomeHero() {
                                                         children: "Early Detection... Better Treatment... Healthier India..."
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/HomeHero.tsx",
-                                                        lineNumber: 774,
+                                                        lineNumber: 775,
                                                         columnNumber: 19
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                         className: "mt-1 h-0.5 w-3/4 rounded-full bg-gradient-to-r from-[#FF9933] via-[#FF9933]/70 to-transparent"
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/HomeHero.tsx",
-                                                        lineNumber: 777,
+                                                        lineNumber: 778,
                                                         columnNumber: 19
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/components/HomeHero.tsx",
-                                                lineNumber: 773,
+                                                lineNumber: 774,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2193,20 +2194,20 @@ function HomeHero() {
                                                                 className: "w-1 rounded-full bg-[#FF9933]"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/components/HomeHero.tsx",
-                                                                lineNumber: 781,
+                                                                lineNumber: 782,
                                                                 columnNumber: 21
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                                 className: "w-1 rounded-full bg-[#138808]"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/components/HomeHero.tsx",
-                                                                lineNumber: 782,
+                                                                lineNumber: 783,
                                                                 columnNumber: 21
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/components/HomeHero.tsx",
-                                                        lineNumber: 780,
+                                                        lineNumber: 781,
                                                         columnNumber: 19
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2215,26 +2216,26 @@ function HomeHero() {
                                                             "आइए, मिलकर बनाएं",
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("br", {}, void 0, false, {
                                                                 fileName: "[project]/components/HomeHero.tsx",
-                                                                lineNumber: 786,
+                                                                lineNumber: 787,
                                                                 columnNumber: 21
                                                             }, this),
                                                             "कैंसर मुक्त भारत का सपना।"
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/components/HomeHero.tsx",
-                                                        lineNumber: 784,
+                                                        lineNumber: 785,
                                                         columnNumber: 19
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/components/HomeHero.tsx",
-                                                lineNumber: 779,
+                                                lineNumber: 780,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/components/HomeHero.tsx",
-                                        lineNumber: 749,
+                                        lineNumber: 750,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2251,38 +2252,38 @@ function HomeHero() {
                                                     className: "object-cover object-top"
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/HomeHero.tsx",
-                                                    lineNumber: 794,
+                                                    lineNumber: 795,
                                                     columnNumber: 21
                                                 }, this)
                                             }, void 0, false, {
                                                 fileName: "[project]/components/HomeHero.tsx",
-                                                lineNumber: 793,
+                                                lineNumber: 794,
                                                 columnNumber: 19
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/components/HomeHero.tsx",
-                                            lineNumber: 792,
+                                            lineNumber: 793,
                                             columnNumber: 17
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/components/HomeHero.tsx",
-                                        lineNumber: 791,
+                                        lineNumber: 792,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/components/HomeHero.tsx",
-                                lineNumber: 748,
+                                lineNumber: 749,
                                 columnNumber: 13
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/components/HomeHero.tsx",
-                            lineNumber: 747,
+                            lineNumber: 748,
                             columnNumber: 11
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/components/HomeHero.tsx",
-                        lineNumber: 746,
+                        lineNumber: 747,
                         columnNumber: 9
                     }, this)
                 ]
@@ -2300,12 +2301,12 @@ function HomeHero() {
                     className: "h-5 w-5"
                 }, void 0, false, {
                     fileName: "[project]/components/HomeHero.tsx",
-                    lineNumber: 816,
+                    lineNumber: 817,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/components/HomeHero.tsx",
-                lineNumber: 810,
+                lineNumber: 811,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -2317,12 +2318,12 @@ function HomeHero() {
                     className: "h-5 w-5"
                 }, void 0, false, {
                     fileName: "[project]/components/HomeHero.tsx",
-                    lineNumber: 824,
+                    lineNumber: 825,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/components/HomeHero.tsx",
-                lineNumber: 818,
+                lineNumber: 819,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2342,12 +2343,12 @@ function HomeHero() {
                         className: `h-2.5 rounded-full transition-all ${activeSlide % 4 === idx ? "w-7 bg-[#0a2240]" : "w-2.5 bg-white/80 hover:bg-white"}`
                     }, idx, false, {
                         fileName: "[project]/components/HomeHero.tsx",
-                        lineNumber: 830,
+                        lineNumber: 831,
                         columnNumber: 11
                     }, this))
             }, void 0, false, {
                 fileName: "[project]/components/HomeHero.tsx",
-                lineNumber: 828,
+                lineNumber: 829,
                 columnNumber: 7
             }, this)
         ]

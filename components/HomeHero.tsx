@@ -706,36 +706,37 @@ export default function HomeHero() {
             </div>
           </div>
 
-          {/* Bottom Layered Blue Curved Wave (Slide 4 Only) */}
+          {/* Bottom Layered Blue Wave (Slide 4 Only) */}
           <div
             aria-hidden="true"
             className={`pointer-events-none absolute right-0 bottom-0 left-0 z-10 overflow-hidden leading-none transition-all duration-900 ease-out ${
               activeSlide === 3
                 ? "translate-y-0 opacity-100"
-                : "translate-y-4 opacity-0"
+                : "translate-y-6 opacity-0"
             }`}
           >
             <svg
               viewBox="0 0 1440 120"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
-              className="h-14 w-full sm:h-20 lg:h-24"
+              className="h-16 w-full sm:h-22 lg:h-28"
               preserveAspectRatio="none"
             >
               <path
-                d="M0 40 C360 115, 980 110, 1440 20 L1440 120 L0 120 Z"
+                d="M0 40 C360 110, 960 105, 1440 20 L1440 120 L0 120 Z"
                 fill="#D9ECFA"
               />
               <path
-                d="M0 55 C400 120, 1020 105, 1440 35 L1440 120 L0 120 Z"
+                d="M0 55 C380 115, 980 108, 1440 36 L1440 120 L0 120 Z"
                 fill="#1769C2"
+                fillOpacity="0.85"
               />
               <path
-                d="M0 72 C440 125, 1060 105, 1440 52 L1440 120 L0 120 Z"
+                d="M0 70 C420 118, 1020 108, 1440 52 L1440 120 L0 120 Z"
                 fill="#0754A6"
               />
               <path
-                d="M0 90 C480 128, 1100 110, 1440 72 L1440 120 L0 120 Z"
+                d="M0 86 C460 120, 1060 110, 1440 70 L1440 120 L0 120 Z"
                 fill="#06458B"
               />
             </svg>
