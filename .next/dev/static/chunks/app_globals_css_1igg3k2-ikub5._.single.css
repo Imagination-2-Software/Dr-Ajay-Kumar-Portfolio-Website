@@ -1480,16 +1480,6 @@
     }
   }
 
-  .border-slate-700\/80 {
-    border-color: #314158cc;
-  }
-
-  @supports (color: color-mix(in lab, red, red)) {
-    .border-slate-700\/80 {
-      border-color: color-mix(in oklab, var(--color-slate-700) 80%, transparent);
-    }
-  }
-
   .border-slate-800\/80 {
     border-color: #1d293dcc;
   }
@@ -2275,10 +2265,6 @@
     padding-top: calc(var(--spacing) * 7);
   }
 
-  .pt-8 {
-    padding-top: calc(var(--spacing) * 8);
-  }
-
   .pt-16 {
     padding-top: calc(var(--spacing) * 16);
   }
@@ -2293,10 +2279,6 @@
 
   .pr-10 {
     padding-right: calc(var(--spacing) * 10);
-  }
-
-  .pb-2 {
-    padding-bottom: calc(var(--spacing) * 2);
   }
 
   .pb-3 {
