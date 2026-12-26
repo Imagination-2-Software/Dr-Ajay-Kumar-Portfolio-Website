@@ -3672,8 +3672,24 @@ main section {
   animation: .6s ease-out both fade-up-soft;
 }
 
+main section:nth-of-type(2) {
+  animation-delay: 80ms;
+}
+
+main section:nth-of-type(3) {
+  animation-delay: .16s;
+}
+
+main section:nth-of-type(4) {
+  animation-delay: .24s;
+}
+
+main section img {
+  animation: .7s cubic-bezier(.22, 1, .36, 1) .12s both fade-up-soft;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  main section {
+  main section, main section img {
     animation: none;
   }
 }

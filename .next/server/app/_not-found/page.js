@@ -1,15 +1,1 @@
-var R=require("../../chunks/ssr/[turbopack]_runtime.js")("server/app/_not-found/page.js")
-R.c("server/chunks/ssr/[root-of-the-server]__0w6w9_i89okxr._.js")
-R.c("server/chunks/ssr/node_modules_next_dist_esm_build_templates_app-page_12cvwrhav8wvb.js")
-R.c("server/chunks/ssr/[root-of-the-server]__1wcm0-n0zajh8._.js")
-R.c("server/chunks/ssr/node_modules_next_dist_1tvl46c87-b1a._.js")
-R.c("server/chunks/ssr/[root-of-the-server]__1rj59cb81mge9._.js")
-R.c("server/chunks/ssr/[root-of-the-server]__1i9r59yk4i69p._.js")
-R.c("server/chunks/ssr/[root-of-the-server]__143ja3hxepo2m._.js")
-R.c("server/chunks/ssr/node_modules_next_dist_client_components_builtin_not-found_1vvgosrc2w28f.js")
-R.c("server/chunks/ssr/node_modules_next_dist_client_components_1vdct3pkbqi_w._.js")
-R.c("server/chunks/ssr/node_modules_next_dist_client_components_builtin_forbidden_0symwr9mbf-fh.js")
-R.c("server/chunks/ssr/node_modules_next_dist_client_components_builtin_unauthorized_0l_sp0xky89qu.js")
-R.c("server/chunks/ssr/_next-internal_server_app__not-found_page_actions_mjs_1ghl5fbynabiq._.js")
-R.m(54081)
-module.exports=R.m(54081).exports
+"use strict";(()=>{var a={};a.id=492,a.ids=[492],a.modules={3295:a=>{a.exports=require("next/dist/server/app-render/after-task-async-storage.external.js")},8128:a=>{a.exports=require("next/dist/server/runtime-reacts.external.js")},10846:a=>{a.exports=require("next/dist/compiled/next-server/app-page.runtime.prod.js")},19121:a=>{a.exports=require("next/dist/server/app-render/action-async-storage.external.js")},28354:a=>{a.exports=require("util")},29294:a=>{a.exports=require("next/dist/server/app-render/work-async-storage.external.js")},33873:a=>{a.exports=require("path")},38522:a=>{a.exports=require("node:zlib")},41025:a=>{a.exports=require("next/dist/server/app-render/dynamic-access-async-storage.external.js")},42726:(a,b,c)=>{c.r(b),c.d(b,{__next_app__:()=>k,handler:()=>m,routeModule:()=>l});var d=c(21635),e=c(86315),f=c(1020),g=c(61287),h={};for(let a in g)0>["default","__next_app__","routeModule","handler"].indexOf(a)&&(h[a]=()=>g[a]);c.d(b,h);let i={children:["",{children:["_not-found",{children:["__PAGE__",{},{page:[(0,d.p)(()=>Promise.resolve().then(c.t.bind(c,55091,23))),"next/dist/client/components/builtin/not-found.js"]}]},{}]},{layout:[(0,d.p)(()=>Promise.resolve().then(c.bind(c,32056))),"C:\\Users\\Pravin yadav\\OneDrive\\Desktop\\I2S\\Dr. Ajay Kumar\\app\\layout.tsx"],"global-error":[(0,d.p)(()=>Promise.resolve().then(c.t.bind(c,95547,23))),"next/dist/client/components/builtin/global-error.js"],forbidden:[(0,d.p)(()=>Promise.resolve().then(c.t.bind(c,45270,23))),"next/dist/client/components/builtin/forbidden.js"],unauthorized:[(0,d.p)(()=>Promise.resolve().then(c.t.bind(c,28193,23))),"next/dist/client/components/builtin/unauthorized.js"]},[]]}.children,j=(0,e.H)({tree:i,page:"/_not-found/page",pathname:"/_not-found",require:c,loadChunk:()=>Promise.resolve(),interopDefault:f.T}),k=j.__next_app__,l=j.routeModule,m=j.handler},46060:a=>{a.exports=require("next/dist/shared/lib/no-fallback-error.external.js")},55511:a=>{a.exports=require("crypto")},63033:a=>{a.exports=require("next/dist/server/app-render/work-unit-async-storage.external.js")}};var b=require("../../webpack-runtime.js");b.C(a);var c=b.X(0,[266,430,127,684],()=>b(b.s=42726));module.exports=c})();

@@ -1,3 +1,0 @@
-module.exports=[90323,a=>{"use strict";let b=(0,a.i(1269).f)("pen-line",[["path",{d:"M12 20h9",key:"t2du7b"}],["path",{d:"M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z",key:"1ykcvy"}]]);a.s(["f",0,b],90323)},93695,(a,b,c)=>{b.exports=a.x("next/dist/shared/lib/no-fallback-error.external.js",()=>require("next/dist/shared/lib/no-fallback-error.external.js"))}];
-
-//# sourceMappingURL=%5Broot-of-the-server%5D__0byqk2c4sooby._.js.map
