@@ -42,6 +42,14 @@ function HospitalsMap({ hospitals }) {
                     opacity: 1,
                     fillOpacity: 0.9
                 }).addTo(mapInstance);
+                marker.bindTooltip(`<strong style="color:#0a2240; font-weight:700; font-size:12px;">${h.name}</strong>`, {
+                    permanent: true,
+                    direction: "top",
+                    offset: [
+                        0,
+                        -10
+                    ]
+                });
                 marker.bindPopup(`<div style="font-family: sans-serif; min-width: 180px;">
             <strong style="color:#0a2240;">${h.name}</strong><br/>
             <span style="color:#0d7a72; font-size:12px;">${h.days}</span>
@@ -64,7 +72,7 @@ function HospitalsMap({ hospitals }) {
         "aria-label": "Interactive map of Dr. Ajay Kumar's affiliated hospitals"
     }, void 0, false, {
         fileName: "[project]/components/HospitalsMap.tsx",
-        lineNumber: 69,
+        lineNumber: 78,
         columnNumber: 5
     }, this);
 }

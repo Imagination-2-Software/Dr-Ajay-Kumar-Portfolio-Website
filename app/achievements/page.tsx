@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Calendar, Building2, Newspaper } from "lucide-react";
+import ScrollReveal from "@/components/ScrollReveal";
 
 export const metadata: Metadata = {
   title: "Achievements",
@@ -76,6 +77,7 @@ const AWARDS: {
 
 export default function AchievementsPage() {
   return (
+    <ScrollReveal>
     <div className="bg-white">
       <section className="border-b border-slate-200 bg-[#faf9f6] pt-24 pb-8 sm:pt-24 sm:pb-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

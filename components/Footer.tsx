@@ -56,9 +56,10 @@ export default function Footer() {
 
           {/* Navigation */}
           <div className="lg:col-span-2">
-            <h3 className="border-b border-slate-700/80 pb-2 text-xs font-semibold tracking-wider text-slate-300 uppercase">
+            <h3 className="text-xs font-semibold tracking-[0.14em] text-slate-300 uppercase">
               Navigation
             </h3>
+            <div className="mt-2 h-0.5 w-8 bg-[#5eead4]/70" />
             <ul className="mt-5 space-y-3">
               {FOOTER_LINKS.map((link) => (
                 <li key={link.href}>
@@ -75,9 +76,10 @@ export default function Footer() {
 
           {/* Hospital Affiliations */}
           <div className="lg:col-span-3">
-            <h3 className="border-b border-slate-700/80 pb-2 text-xs font-semibold tracking-wider text-slate-300 uppercase">
+            <h3 className="text-xs font-semibold tracking-[0.14em] text-slate-300 uppercase">
               Hospital Affiliations
             </h3>
+            <div className="mt-2 h-0.5 w-8 bg-[#5eead4]/70" />
             <ul className="mt-5 space-y-4 text-sm text-slate-300">
               <li className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#5eead4]" />
@@ -113,9 +115,10 @@ export default function Footer() {
 
           {/* Contact */}
           <div className="lg:col-span-3">
-            <h3 className="border-b border-slate-700/80 pb-2 text-xs font-semibold tracking-wider text-slate-300 uppercase">
+            <h3 className="text-xs font-semibold tracking-[0.14em] text-slate-300 uppercase">
               Contact
             </h3>
+            <div className="mt-2 h-0.5 w-8 bg-[#5eead4]/70" />
             <ul className="mt-5 space-y-3.5 text-sm text-slate-300">
               <li>
                 <a
@@ -150,17 +153,23 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Disclaimer & Copyright */}
-        <div className="mt-14 border-t border-slate-700/80 pt-8 text-xs leading-relaxed text-slate-400">
+        {/* Disclaimer */}
+        <div className="mt-14 border-t border-slate-700/70 pt-7 text-xs leading-relaxed text-slate-400">
           <p>
             <strong className="text-slate-300">Medical Disclaimer:</strong> The information provided on this portfolio website is for educational and informational purposes only and does not substitute for direct medical consultation, diagnosis, or treatment.
           </p>
-          <div className="mt-5 flex flex-col items-start justify-between gap-2 sm:flex-row sm:items-center">
-            <p>
-              &copy; {new Date().getFullYear()} Dr. Ajay Kumar. All rights reserved.
-            </p>
-            <p className="text-slate-300">Surgical Oncology | Varanasi</p>
-          </div>
+        </div>
+      </div>
+
+      {/* Bottom Copyright Bar */}
+      <div className="border-t border-slate-800/80 bg-[#061830]">
+        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-2 px-4 py-4 text-xs text-slate-400 sm:flex-row sm:items-center sm:px-6 lg:px-8">
+          <p>
+            &copy; {new Date().getFullYear()} Dr. Ajay Kumar. All rights reserved.
+          </p>
+          <p className="font-medium text-slate-300">
+            Surgical Oncology | Varanasi
+          </p>
         </div>
       </div>
     </footer>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Heart, Shield, Users, Compass, Stethoscope, PenLine, Ribbon } from "lucide-react";
+import ScrollReveal from "@/components/ScrollReveal";
 
 export const metadata: Metadata = {
   title: "About",
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
+    <ScrollReveal>
     <div className="bg-white">
       {/* Page Header */}
       <section className="border-b border-slate-200 bg-[#faf9f6] pt-24 pb-8 sm:pt-24 sm:pb-10">

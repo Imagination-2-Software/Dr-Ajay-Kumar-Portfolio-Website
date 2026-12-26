@@ -1,4 +1,10 @@
 {
-  "/api/feedback/route": "app/api/feedback/route.js",
+  "/about/page": "app/about/page.js",
+  "/achievements/page": "app/achievements/page.js",
+  "/api/facebook-reels/route": "app/api/facebook-reels/route.js",
+  "/api/google-reviews/route": "app/api/google-reviews/route.js",
+  "/case-study/page": "app/case-study/page.js",
+  "/contact/page": "app/contact/page.js",
+  "/hospitals/page": "app/hospitals/page.js",
   "/page": "app/page.js"
 }
