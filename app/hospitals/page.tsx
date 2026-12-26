@@ -167,5 +167,6 @@ export default function HospitalsPage() {
         </div>
       </section>
     </div>
+    </ScrollReveal>
   );
 }

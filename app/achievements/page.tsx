@@ -163,5 +163,6 @@ export default function AchievementsPage() {
         </div>
       </section>
     </div>
+    </ScrollReveal>
   );
 }
