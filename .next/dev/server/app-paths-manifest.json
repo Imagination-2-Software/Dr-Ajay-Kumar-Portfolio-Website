@@ -1,6 +1,5 @@
 {
   "/about/page": "app/about/page.js",
-  "/achievements/page": "app/achievements/page.js",
   "/api/facebook-reels/route": "app/api/facebook-reels/route.js",
   "/api/google-reviews/route": "app/api/google-reviews/route.js",
   "/page": "app/page.js"

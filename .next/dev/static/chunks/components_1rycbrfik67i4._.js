@@ -44,15 +44,25 @@ function FacebookReelCard({ reel }) {
     const [shouldLoad, setShouldLoad] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
     const [isLoaded, setIsLoaded] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
     const [hasError, setHasError] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
+    const [embedWidth, setEmbedWidth] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(320);
     const isLandscape = reel.id === "1635808907794959";
-    const embedUrl = `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(reel.permalink_url)}&show_text=false&autoplay=false&width=500`;
+    const embedUrl = `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(reel.permalink_url)}&show_text=false&autoplay=false&width=${embedWidth}`;
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
         "FacebookReelCard.useEffect": ()=>{
             const el = cardRef.current;
             if (!el) return;
+            const updateWidth = {
+                "FacebookReelCard.useEffect.updateWidth": ()=>{
+                    if (el.clientWidth > 0) {
+                        setEmbedWidth(Math.round(el.clientWidth));
+                    }
+                }
+            }["FacebookReelCard.useEffect.updateWidth"];
+            updateWidth();
             const observer = new IntersectionObserver({
                 "FacebookReelCard.useEffect": (entries)=>{
                     if (entries[0]?.isIntersecting) {
+                        updateWidth();
                         setShouldLoad(true);
                         observer.disconnect();
                     }
@@ -80,7 +90,7 @@ function FacebookReelCard({ reel }) {
                                 className: "h-6 w-6 animate-spin text-[#5eead4]"
                             }, void 0, false, {
                                 fileName: "[project]/components/FacebookReelsGallery.tsx",
-                                lineNumber: 70,
+                                lineNumber: 79,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -88,13 +98,13 @@ function FacebookReelCard({ reel }) {
                                 children: "Loading video..."
                             }, void 0, false, {
                                 fileName: "[project]/components/FacebookReelsGallery.tsx",
-                                lineNumber: 71,
+                                lineNumber: 80,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/components/FacebookReelsGallery.tsx",
-                        lineNumber: 69,
+                        lineNumber: 78,
                         columnNumber: 11
                     }, this),
                     hasError ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -105,7 +115,7 @@ function FacebookReelCard({ reel }) {
                                 children: "Unable to load Facebook embed."
                             }, void 0, false, {
                                 fileName: "[project]/components/FacebookReelsGallery.tsx",
-                                lineNumber: 79,
+                                lineNumber: 88,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
@@ -116,17 +126,19 @@ function FacebookReelCard({ reel }) {
                                 children: "Watch on Facebook"
                             }, void 0, false, {
                                 fileName: "[project]/components/FacebookReelsGallery.tsx",
-                                lineNumber: 82,
+                                lineNumber: 91,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/components/FacebookReelsGallery.tsx",
-                        lineNumber: 78,
+                        lineNumber: 87,
                         columnNumber: 11
                     }, this) : shouldLoad && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("iframe", {
                         src: embedUrl,
                         title: `Dr. Ajay Kumar Facebook Reel ${reel.id}`,
+                        width: embedWidth,
+                        height: isLandscape ? Math.round(embedWidth * 9 / 16) : Math.round(embedWidth * 16 / 9),
                         style: {
                             border: "none",
                             overflow: "hidden"
@@ -139,13 +151,13 @@ function FacebookReelCard({ reel }) {
                         onError: ()=>setHasError(true)
                     }, void 0, false, {
                         fileName: "[project]/components/FacebookReelsGallery.tsx",
-                        lineNumber: 93,
+                        lineNumber: 102,
                         columnNumber: 13
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/components/FacebookReelsGallery.tsx",
-                lineNumber: 67,
+                lineNumber: 76,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -156,7 +168,7 @@ function FacebookReelCard({ reel }) {
                         children: "Facebook Reel"
                     }, void 0, false, {
                         fileName: "[project]/components/FacebookReelsGallery.tsx",
-                        lineNumber: 115,
+                        lineNumber: 130,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
@@ -169,36 +181,36 @@ function FacebookReelCard({ reel }) {
                                 children: "Watch on Facebook"
                             }, void 0, false, {
                                 fileName: "[project]/components/FacebookReelsGallery.tsx",
-                                lineNumber: 124,
+                                lineNumber: 139,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$external$2d$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ExternalLink$3e$__["ExternalLink"], {
                                 className: "h-3 w-3"
                             }, void 0, false, {
                                 fileName: "[project]/components/FacebookReelsGallery.tsx",
-                                lineNumber: 125,
+                                lineNumber: 140,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/components/FacebookReelsGallery.tsx",
-                        lineNumber: 118,
+                        lineNumber: 133,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/components/FacebookReelsGallery.tsx",
-                lineNumber: 114,
+                lineNumber: 129,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/components/FacebookReelsGallery.tsx",
-        lineNumber: 63,
+        lineNumber: 72,
         columnNumber: 5
     }, this);
 }
-_s(FacebookReelCard, "cJtHmHuhyRHmAtNsILjQ06Pqcl4=");
+_s(FacebookReelCard, "InuS8Z3oZd1i05gbqNwgD7smMu0=");
 _c = FacebookReelCard;
 function FacebookReelsGallery() {
     _s1();
@@ -237,7 +249,7 @@ function FacebookReelsGallery() {
                             children: "Cancer Awareness & Medical Updates"
                         }, void 0, false, {
                             fileName: "[project]/components/FacebookReelsGallery.tsx",
-                            lineNumber: 155,
+                            lineNumber: 170,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
@@ -245,7 +257,7 @@ function FacebookReelsGallery() {
                             children: "Watch Our Latest Videos"
                         }, void 0, false, {
                             fileName: "[project]/components/FacebookReelsGallery.tsx",
-                            lineNumber: 158,
+                            lineNumber: 173,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -253,13 +265,13 @@ function FacebookReelsGallery() {
                             children: "Updates, Awareness & Healthcare Initiatives"
                         }, void 0, false, {
                             fileName: "[project]/components/FacebookReelsGallery.tsx",
-                            lineNumber: 161,
+                            lineNumber: 176,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/components/FacebookReelsGallery.tsx",
-                    lineNumber: 154,
+                    lineNumber: 169,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -268,12 +280,12 @@ function FacebookReelsGallery() {
                             reel: reel
                         }, reel.id, false, {
                             fileName: "[project]/components/FacebookReelsGallery.tsx",
-                            lineNumber: 169,
+                            lineNumber: 184,
                             columnNumber: 13
                         }, this))
                 }, void 0, false, {
                     fileName: "[project]/components/FacebookReelsGallery.tsx",
-                    lineNumber: 167,
+                    lineNumber: 182,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -288,36 +300,36 @@ function FacebookReelsGallery() {
                                 className: "h-4 w-4"
                             }, void 0, false, {
                                 fileName: "[project]/components/FacebookReelsGallery.tsx",
-                                lineNumber: 181,
+                                lineNumber: 196,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                 children: "View All Videos"
                             }, void 0, false, {
                                 fileName: "[project]/components/FacebookReelsGallery.tsx",
-                                lineNumber: 182,
+                                lineNumber: 197,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/components/FacebookReelsGallery.tsx",
-                        lineNumber: 175,
+                        lineNumber: 190,
                         columnNumber: 11
                     }, this)
                 }, void 0, false, {
                     fileName: "[project]/components/FacebookReelsGallery.tsx",
-                    lineNumber: 174,
+                    lineNumber: 189,
                     columnNumber: 9
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/components/FacebookReelsGallery.tsx",
-            lineNumber: 153,
+            lineNumber: 168,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/components/FacebookReelsGallery.tsx",
-        lineNumber: 152,
+        lineNumber: 167,
         columnNumber: 5
     }, this);
 }

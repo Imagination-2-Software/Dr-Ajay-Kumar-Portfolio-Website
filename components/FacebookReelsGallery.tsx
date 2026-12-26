@@ -35,19 +35,28 @@ function FacebookReelCard({ reel }: { reel: FacebookReelItem }) {
   const [shouldLoad, setShouldLoad] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
   const [hasError, setHasError] = useState(false);
+  const [embedWidth, setEmbedWidth] = useState(320);
 
   const isLandscape = reel.id === "1635808907794959";
   const embedUrl = `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(
     reel.permalink_url
-  )}&show_text=false&autoplay=false&width=500`;
+  )}&show_text=false&autoplay=false&width=${embedWidth}`;
 
   useEffect(() => {
     const el = cardRef.current;
     if (!el) return;
 
+    const updateWidth = () => {
+      if (el.clientWidth > 0) {
+        setEmbedWidth(Math.round(el.clientWidth));
+      }
+    };
+    updateWidth();
+
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0]?.isIntersecting) {
+          updateWidth();
           setShouldLoad(true);
           observer.disconnect();
         }
@@ -93,6 +102,12 @@ function FacebookReelCard({ reel }: { reel: FacebookReelItem }) {
             <iframe
               src={embedUrl}
               title={`Dr. Ajay Kumar Facebook Reel ${reel.id}`}
+              width={embedWidth}
+              height={
+                isLandscape
+                  ? Math.round((embedWidth * 9) / 16)
+                  : Math.round((embedWidth * 16) / 9)
+              }
               style={{ border: "none", overflow: "hidden" }}
               className={`${
                 isLandscape
