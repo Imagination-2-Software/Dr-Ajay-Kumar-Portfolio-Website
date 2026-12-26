@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Calendar, MapPin } from "lucide-react";
+import { Calendar, MapPin, Phone, Mail, MessageCircle } from "lucide-react";
 import AppointmentForm from "@/components/AppointmentForm";
 
 export const metadata: Metadata = {
@@ -27,7 +27,7 @@ const VISITING_DAYS = [
 export default function AppointmentPage() {
   return (
     <div className="bg-white">
-      <section className="border-b border-slate-200 bg-[#faf9f6] py-14 sm:py-18">
+      <section className="border-b border-slate-200 bg-[#faf9f6] pt-24 pb-8 sm:pt-24 sm:pb-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="text-xs font-semibold tracking-wider text-[#0d7a72] uppercase">
             Consultation Request
@@ -64,6 +64,38 @@ export default function AppointmentPage() {
                     </p>
                   </div>
                 ))}
+              </div>
+            </div>
+
+            {/* Direct Contact Details */}
+            <div className="rounded-xl border border-slate-200 bg-[#faf9f6] p-6">
+              <h2 className="font-serif-display text-2xl font-bold text-[#0a2240]">
+                Direct Contact
+              </h2>
+              <div className="mt-4 space-y-3.5 text-sm">
+                <a
+                  href="tel:+918860688606"
+                  className="flex items-center gap-2.5 text-slate-700 transition-colors hover:text-[#0a2240]"
+                >
+                  <Phone className="h-4 w-4 shrink-0 text-[#0d7a72]" />
+                  <span>+91 88606 88606</span>
+                </a>
+                <a
+                  href="mailto:mail-ajayadmo@gmail.com"
+                  className="flex items-center gap-2.5 text-slate-700 transition-colors hover:text-[#0a2240]"
+                >
+                  <Mail className="h-4 w-4 shrink-0 text-[#0d7a72]" />
+                  <span>mail-ajayadmo@gmail.com</span>
+                </a>
+                <a
+                  href="https://wa.me/918860688606"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2.5 text-slate-700 transition-colors hover:text-[#0a2240]"
+                >
+                  <MessageCircle className="h-4 w-4 shrink-0 text-[#16a34a]" />
+                  <span>WhatsApp: +91 88606 88606</span>
+                </a>
               </div>
             </div>
           </div>

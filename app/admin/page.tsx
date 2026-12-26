@@ -1,164 +1,279 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import AdminShell from "@/components/admin/AdminShell";
+import { ArrowRight } from "lucide-react";
 
-interface Enquiry {
+interface DashboardStats {
+  totalEnquiries: number;
+  newEnquiries: number;
+  totalAppointments: number;
+  pendingAppointments: number;
+  totalFeedback: number;
+  totalContacts: number;
+}
+
+interface RecentEnquiry {
   id: string;
   name: string;
   phone: string;
-  email: string;
   subject: string;
-  message: string;
-  status: "new" | "reviewed" | "resolved";
+  status: string;
   created_at: string;
+}
+
+interface RecentAppointment {
+  id: string;
+  patient_name: string;
+  hospital: string;
+  preferred_date: string;
+  status: string;
 }
 
 export default function AdminDashboardPage() {
   const router = useRouter();
-  const [enquiries, setEnquiries] = useState<Enquiry[]>([]);
+  const [stats, setStats] = useState<DashboardStats | null>(null);
+  const [recentEnquiries, setRecentEnquiries] = useState<RecentEnquiry[]>([]);
+  const [recentAppointments, setRecentAppointments] = useState<RecentAppointment[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  useEffect(() => {
-    fetch("/api/enquiries")
-      .then((res) => {
-        if (res.status === 401) {
-          router.push("/admin/login");
-          return null;
-        }
-        return res.json();
-      })
-      .then((json) => {
-        if (json?.data) setEnquiries(json.data);
-        else if (json?.error) setError(json.error);
-      })
-      .catch(() => setError("Unable to load enquiries."))
-      .finally(() => setLoading(false));
+  const loadDashboard = useCallback(async () => {
+    try {
+      const [statsRes, enqRes, apptRes] = await Promise.all([
+        fetch("/api/admin/stats"),
+        fetch("/api/enquiries"),
+        fetch("/api/appointments"),
+      ]);
+
+      if (statsRes.status === 401 || enqRes.status === 401) {
+        router.push("/admin/login");
+        return;
+      }
+
+      const [statsJson, enqJson, apptJson] = await Promise.all([
+        statsRes.json(),
+        enqRes.json(),
+        apptRes.json(),
+      ]);
+
+      if (statsRes.ok) setStats(statsJson);
+      if (enqJson?.data) setRecentEnquiries(enqJson.data.slice(0, 5));
+      if (apptJson?.data) setRecentAppointments(apptJson.data.slice(0, 5));
+    } catch {
+      setError("Unable to load dashboard statistics.");
+    } finally {
+      setLoading(false);
+    }
   }, [router]);
 
-  async function updateStatus(id: string, status: Enquiry["status"]) {
-    const res = await fetch("/api/enquiries", {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id, status }),
-    });
-    if (res.ok) {
-      setEnquiries((prev) =>
-        prev.map((item) => (item.id === id ? { ...item, status } : item))
-      );
-    }
-  }
+  useEffect(() => {
+    loadDashboard();
 
-  async function handleSignOut() {
     const supabase = createClient();
-    await supabase.auth.signOut();
-    router.push("/admin/login");
-  }
+    const channel = supabase
+      .channel("admin-dashboard-realtime")
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "enquiries" },
+        () => loadDashboard()
+      )
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "appointments" },
+        () => loadDashboard()
+      )
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "feedback" },
+        () => loadDashboard()
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }, [loadDashboard]);
+
+  const statItems = [
+    {
+      label: "Total Enquiries",
+      value: stats?.totalEnquiries ?? 0,
+      href: "/admin/enquiries",
+    },
+    {
+      label: "New Enquiries",
+      value: stats?.newEnquiries ?? 0,
+      href: "/admin/enquiries",
+      highlight: true,
+    },
+    {
+      label: "Total Appointments",
+      value: stats?.totalAppointments ?? 0,
+      href: "/admin/appointments",
+    },
+    {
+      label: "Pending Requests",
+      value: stats?.pendingAppointments ?? 0,
+      href: "/admin/appointments",
+      highlight: true,
+    },
+    {
+      label: "Patient Reviews",
+      value: stats?.totalFeedback ?? 0,
+      href: "/admin/feedback",
+    },
+    {
+      label: "Contact Submissions",
+      value: stats?.totalContacts ?? 0,
+      href: "/admin/contacts",
+    },
+  ];
 
   return (
-    <div className="min-h-screen bg-[#faf9f6]">
-      <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-6">
-            <span className="font-serif-display text-xl font-bold text-[#0a2240]">
-              Admin Portal
-            </span>
-            <nav className="flex gap-4 text-sm font-medium">
-              <Link href="/admin" className="text-[#0a2240] underline">
-                Enquiries
-              </Link>
-              <Link
-                href="/admin/feedback"
-                className="text-slate-600 hover:text-[#0a2240]"
-              >
-                Feedback
-              </Link>
-            </nav>
-          </div>
-          <button
-            type="button"
-            onClick={handleSignOut}
-            className="rounded-md border border-slate-300 px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+    <AdminShell
+      title="Dashboard Overview"
+      subtitle="Real-time clinical enquiries, appointments, and patient feedback"
+    >
+      {error && (
+        <p className="mb-6 rounded border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          {error}
+        </p>
+      )}
+
+      {/* Statistics Grid */}
+      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+        {statItems.map((item) => (
+          <Link
+            key={item.label}
+            href={item.href}
+            className="border border-slate-200 bg-white p-4 transition-colors hover:border-[#14468c]"
           >
-            Sign Out
-          </button>
-        </div>
-      </header>
+            <p className="text-xs font-medium text-slate-500">{item.label}</p>
+            <p
+              className={`mt-2 text-2xl font-bold ${
+                item.highlight ? "text-[#0d7a72]" : "text-[#0a2240]"
+              }`}
+            >
+              {loading ? "—" : item.value}
+            </p>
+          </Link>
+        ))}
+      </div>
 
-      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <h1 className="font-serif-display text-3xl font-bold text-[#0a2240]">
-          Submitted Enquiries
-        </h1>
-
-        {error && (
-          <p className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">
-            {error}
-          </p>
-        )}
-
-        {loading ? (
-          <p className="mt-6 text-sm text-slate-500">Loading enquiries...</p>
-        ) : enquiries.length === 0 ? (
-          <p className="mt-6 text-sm text-slate-600">No enquiries found.</p>
-        ) : (
-          <div className="mt-6 overflow-x-auto rounded-xl border border-slate-200 bg-white">
+      {/* Recent Tables */}
+      <div className="mt-8 grid gap-6 lg:grid-cols-2">
+        {/* Recent Enquiries */}
+        <section className="border border-slate-200 bg-white">
+          <div className="flex items-center justify-between border-b border-slate-200 px-5 py-3.5">
+            <h2 className="text-sm font-bold text-[#0a2240]">
+              Recent Enquiries
+            </h2>
+            <Link
+              href="/admin/enquiries"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#14468c] hover:underline"
+            >
+              View All <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+          <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-slate-200 bg-slate-50 text-xs text-slate-600 uppercase">
+              <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600 uppercase">
                 <tr>
-                  <th className="px-4 py-3">Date</th>
-                  <th className="px-4 py-3">Name</th>
-                  <th className="px-4 py-3">Contact</th>
-                  <th className="px-4 py-3">Subject &amp; Message</th>
-                  <th className="px-4 py-3">Status</th>
+                  <th className="px-4 py-2.5">Patient</th>
+                  <th className="px-4 py-2.5">Subject</th>
+                  <th className="px-4 py-2.5">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200">
-                {enquiries.map((item) => (
-                  <tr key={item.id} className="align-top">
-                    <td className="px-4 py-3 whitespace-nowrap text-xs text-slate-500">
-                      {new Date(item.created_at).toLocaleDateString("en-IN")}
-                    </td>
-                    <td className="px-4 py-3 font-medium text-[#0a2240]">
-                      {item.name}
-                    </td>
-                    <td className="px-4 py-3 text-xs text-slate-600">
-                      <div>{item.phone}</div>
-                      <div>{item.email}</div>
-                    </td>
-                    <td className="px-4 py-3">
-                      <p className="font-semibold text-slate-800">
-                        {item.subject}
-                      </p>
-                      <p className="mt-1 text-xs text-slate-600">
-                        {item.message}
-                      </p>
-                    </td>
-                    <td className="px-4 py-3">
-                      <select
-                        value={item.status}
-                        onChange={(e) =>
-                          updateStatus(
-                            item.id,
-                            e.target.value as Enquiry["status"]
-                          )
-                        }
-                        className="rounded border border-slate-300 px-2 py-1 text-xs"
-                      >
-                        <option value="new">New</option>
-                        <option value="reviewed">Reviewed</option>
-                        <option value="resolved">Resolved</option>
-                      </select>
+              <tbody className="divide-y divide-slate-100">
+                {recentEnquiries.length === 0 ? (
+                  <tr>
+                    <td colSpan={3} className="px-4 py-6 text-center text-xs text-slate-500">
+                      {loading ? "Loading..." : "No enquiries yet."}
                     </td>
                   </tr>
-                ))}
+                ) : (
+                  recentEnquiries.map((item) => (
+                    <tr key={item.id} className="hover:bg-slate-50">
+                      <td className="px-4 py-3">
+                        <p className="font-medium text-[#0a2240]">{item.name}</p>
+                        <p className="text-xs text-slate-500">{item.phone}</p>
+                      </td>
+                      <td className="px-4 py-3 text-xs text-slate-700">
+                        {item.subject}
+                      </td>
+                      <td className="px-4 py-3">
+                        <span className="inline-block rounded bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700 capitalize">
+                          {item.status}
+                        </span>
+                      </td>
+                    </tr>
+                  ))
+                )}
               </tbody>
             </table>
           </div>
-        )}
-      </main>
-    </div>
+        </section>
+
+        {/* Recent Appointments */}
+        <section className="border border-slate-200 bg-white">
+          <div className="flex items-center justify-between border-b border-slate-200 px-5 py-3.5">
+            <h2 className="text-sm font-bold text-[#0a2240]">
+              Recent Appointment Requests
+            </h2>
+            <Link
+              href="/admin/appointments"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#14468c] hover:underline"
+            >
+              View All <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-sm">
+              <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600 uppercase">
+                <tr>
+                  <th className="px-4 py-2.5">Patient</th>
+                  <th className="px-4 py-2.5">Date</th>
+                  <th className="px-4 py-2.5">Status</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {recentAppointments.length === 0 ? (
+                  <tr>
+                    <td colSpan={3} className="px-4 py-6 text-center text-xs text-slate-500">
+                      {loading ? "Loading..." : "No appointment requests yet."}
+                    </td>
+                  </tr>
+                ) : (
+                  recentAppointments.map((item) => (
+                    <tr key={item.id} className="hover:bg-slate-50">
+                      <td className="px-4 py-3">
+                        <p className="font-medium text-[#0a2240]">
+                          {item.patient_name}
+                        </p>
+                        <p className="truncate text-xs text-slate-500 max-w-[180px]">
+                          {item.hospital}
+                        </p>
+                      </td>
+                      <td className="px-4 py-3 text-xs text-slate-700">
+                        {item.preferred_date}
+                      </td>
+                      <td className="px-4 py-3">
+                        <span className="inline-block rounded bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700">
+                          {item.status}
+                        </span>
+                      </td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </AdminShell>
   );
 }

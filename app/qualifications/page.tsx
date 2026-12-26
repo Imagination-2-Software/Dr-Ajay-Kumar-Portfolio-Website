@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { GraduationCap, Building2, Award } from "lucide-react";
+import Image from "next/image";
+import { Stethoscope, PenLine, Ribbon } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Qualifications",
@@ -10,85 +11,109 @@ export const metadata: Metadata = {
 
 const QUALIFICATIONS = [
   {
-    degree: "M.Ch. (Surgical Oncology)",
-    institution: "Banaras Hindu University (BHU), Varanasi",
-    description:
-      "Super-specialty surgical training in oncology, focusing on multidisciplinary cancer management and surgical precision.",
-  },
-  {
-    degree: "MS (Master of Surgery)",
-    institution: "Verified Medical Institution",
-    description:
-      "Postgraduate surgical degree establishing foundational expertise in general and specialized surgical procedures.",
-  },
-  {
+    category: "UNDERGRADUATE FOUNDATION",
     degree: "MBBS",
     institution: "Verified Medical Institution",
-    description:
-      "Undergraduate medical degree in Bachelor of Medicine and Bachelor of Surgery.",
+    description: "Undergraduate medical degree and foundational clinical training.",
+    icon: Stethoscope,
+  },
+  {
+    category: "POSTGRADUATE SURGICAL TRAINING",
+    degree: "MS",
+    institution: "Verified Medical Institution",
+    description: "Postgraduate degree in General Surgery.",
+    icon: PenLine,
+  },
+  {
+    category: "SUPER-SPECIALTY ONCOLOGY",
+    degree: "M.Ch. (Surgical Oncology)",
+    institution: "Banaras Hindu University (BHU), Varanasi",
+    description: "Super-specialty surgical training in oncology.",
+    icon: Ribbon,
   },
 ];
 
 export default function QualificationsPage() {
   return (
-    <div className="bg-white">
-      <section className="border-b border-slate-200 bg-[#faf9f6] py-14 sm:py-18">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold tracking-wider text-[#0d7a72] uppercase">
+    <section className="min-h-[80vh] bg-[#FAF9F6] py-16 sm:py-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mb-12">
+          <p className="text-xs font-semibold tracking-[2.5px] text-[#147F7B] uppercase">
             Academic &amp; Medical Credentials
           </p>
-          <h1 className="font-serif-display mt-2 text-4xl font-bold text-[#0a2240] sm:text-5xl">
+          <h1 className="font-serif-display mt-2 text-4xl font-bold text-[#102F46] sm:text-5xl">
             Qualifications
           </h1>
-          <p className="mt-3 max-w-2xl text-base text-slate-600">
-            Formal medical education and super-specialty training in Surgical
-            Oncology.
-          </p>
         </div>
-      </section>
 
-      <section className="py-16 sm:py-20">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <div className="space-y-8 border-l-2 border-[#0a2240]/20 pl-6 sm:pl-8">
-            {QUALIFICATIONS.map((q) => (
-              <div key={q.degree} className="relative">
-                <span className="absolute -left-[33px] top-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#0d7a72] ring-4 ring-white sm:-left-[41px]" />
-                <div className="rounded-xl border border-slate-200 bg-[#faf9f6] p-6">
-                  <div className="flex flex-wrap items-center gap-3">
-                    <GraduationCap className="h-5 w-5 text-[#14468c]" />
-                    <h2 className="font-serif-display text-2xl font-bold text-[#0a2240]">
-                      {q.degree}
-                    </h2>
-                  </div>
-                  <p className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-[#0d7a72]">
-                    <Building2 className="h-4 w-4" />
-                    {q.institution}
-                  </p>
-                  <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                    {q.description}
-                  </p>
-                </div>
-              </div>
-            ))}
+        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
+          {/* Left Column (~42%): BHU Campus Photograph with Soft Right Fade */}
+          <div className="lg:col-span-5">
+            <div className="relative aspect-[4/4.2] w-full overflow-hidden">
+              <Image
+                src="/images/bhu-qualification.jpg"
+                alt="Banaras Hindu University (BHU), Varanasi"
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 480px"
+                className="scale-[1.48] origin-bottom-left object-cover object-center"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-[#FAF9F6] via-[#FAF9F6]/70 to-transparent"
+              />
+            </div>
           </div>
 
-          <div className="mt-12 rounded-xl border border-slate-200 bg-white p-6">
-            <div className="flex items-start gap-3">
-              <Award className="mt-0.5 h-5 w-5 shrink-0 text-[#0d7a72]" />
-              <div>
-                <h3 className="text-base font-bold text-[#0a2240]">
-                  Certificates &amp; Verification
-                </h3>
-                <p className="mt-1 text-sm text-slate-600">
-                  Original degree certificates and medical registration
-                  documents are maintained in Dr. Ajay Kumar&apos;s official
-                  academic records.
-                </p>
+          {/* Right Column (~58%): Vertical Academic Timeline */}
+          <div className="lg:col-span-7">
+            <div className="relative">
+              {/* Thin Vertical Golden Line */}
+              <div
+                aria-hidden="true"
+                className="absolute top-6 bottom-6 left-6 w-px bg-[#BDA46B]/70"
+              />
+
+              <div className="space-y-10">
+                {QUALIFICATIONS.map((q, index) => {
+                  const Icon = q.icon;
+                  return (
+                    <div
+                      key={q.degree}
+                      className={`relative flex items-start gap-6 ${
+                        index < QUALIFICATIONS.length - 1
+                          ? "border-b border-slate-200/80 pb-10"
+                          : ""
+                      }`}
+                    >
+                      {/* Circular Icon Holder */}
+                      <div className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#BDA46B] bg-[#FAF9F6] text-[#102F46] transition-transform duration-200 hover:scale-105">
+                        <Icon className="h-5 w-5" />
+                      </div>
+
+                      {/* Editorial Entry */}
+                      <div className="pt-0.5">
+                        <p className="text-[11px] font-semibold tracking-[2px] text-[#147F7B] uppercase">
+                          {q.category}
+                        </p>
+                        <h1 className="font-serif-display mt-1 text-3xl font-bold text-[#102F46] sm:text-4xl">
+                          {q.degree}
+                        </h1>
+                        <span className="mt-2 inline-block bg-[#BDA46B] px-3 py-1 text-xs font-semibold text-white">
+                          {q.institution}
+                        </span>
+                        <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+                          {q.description}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </div>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
   );
 }

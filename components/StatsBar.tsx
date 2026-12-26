@@ -9,7 +9,7 @@ export default function StatsBar() {
   return (
     <section
       aria-label="Key Highlights"
-      className="w-full bg-[#0a2240] py-8 sm:py-10"
+      className="w-full bg-[#0A4697] py-8 sm:py-10"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 gap-y-6 lg:grid-cols-4 lg:gap-y-0 lg:divide-x lg:divide-slate-700/80">

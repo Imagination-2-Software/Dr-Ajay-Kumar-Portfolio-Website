@@ -46,6 +46,15 @@ export default function HospitalsMap({
           fillOpacity: 0.9,
         }).addTo(mapInstance!);
 
+        marker.bindTooltip(
+          `<strong style="color:#0a2240; font-weight:700; font-size:12px;">${h.name}</strong>`,
+          {
+            permanent: true,
+            direction: "top",
+            offset: [0, -10],
+          }
+        );
+
         marker.bindPopup(
           `<div style="font-family: sans-serif; min-width: 180px;">
             <strong style="color:#0a2240;">${h.name}</strong><br/>

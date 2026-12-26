@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { ExternalLink, Facebook } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ExternalLink, Facebook, Loader2 } from "lucide-react";
 import type { FacebookReelItem } from "@/app/api/facebook-reels/route";
 
 const FACEBOOK_PAGE_URL =
@@ -29,6 +29,105 @@ const INITIAL_REELS: FacebookReelItem[] = [
     created_time: "2026-01-01T00:00:00Z",
   },
 ];
+
+function FacebookReelCard({ reel }: { reel: FacebookReelItem }) {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const [shouldLoad, setShouldLoad] = useState(false);
+  const [isLoaded, setIsLoaded] = useState(false);
+  const [hasError, setHasError] = useState(false);
+
+  const isLandscape = reel.id === "1635808907794959";
+  const embedUrl = `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(
+    reel.permalink_url
+  )}&show_text=false&autoplay=false&width=500`;
+
+  useEffect(() => {
+    const el = cardRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setShouldLoad(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "200px" }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={cardRef}
+      className="group mx-auto flex w-full max-w-[340px] flex-col overflow-hidden rounded-xl border border-slate-200 bg-[#faf9f6] transition-shadow duration-200 hover:shadow-md sm:max-w-none"
+    >
+      <div className="relative flex aspect-[9/16] w-full items-center justify-center overflow-hidden bg-slate-900">
+        {!isLoaded && !hasError && (
+          <div className="absolute inset-0 flex flex-col items-center justify-center text-white">
+            <Loader2 className="h-6 w-6 animate-spin text-[#5eead4]" />
+            <span className="mt-2 text-xs text-slate-300">
+              Loading video...
+            </span>
+          </div>
+        )}
+
+        {hasError ? (
+          <div className="flex flex-col items-center justify-center p-4 text-center text-white">
+            <p className="text-xs text-slate-300">
+              Unable to load Facebook embed.
+            </p>
+            <a
+              href={reel.permalink_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2 rounded-md bg-[#14468c] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#0a2240]"
+            >
+              Watch on Facebook
+            </a>
+          </div>
+        ) : (
+          shouldLoad && (
+            <iframe
+              src={embedUrl}
+              title={`Dr. Ajay Kumar Facebook Reel ${reel.id}`}
+              style={{ border: "none", overflow: "hidden" }}
+              className={`${
+                isLandscape
+                  ? "aspect-video w-full"
+                  : "h-full w-full"
+              } border-0 transition-opacity duration-200 ${
+                isLoaded ? "opacity-100" : "opacity-0"
+              }`}
+              allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+              allowFullScreen
+              loading="lazy"
+              onLoad={() => setIsLoaded(true)}
+              onError={() => setHasError(true)}
+            />
+          )
+        )}
+      </div>
+
+      <div className="flex items-center justify-between border-t border-slate-200 bg-white px-3.5 py-2.5">
+        <span className="text-xs font-medium text-slate-500">
+          Facebook Reel
+        </span>
+        <a
+          href={reel.permalink_url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1 text-xs font-semibold text-[#14468c] hover:text-[#0a2240]"
+        >
+          <span>Watch on Facebook</span>
+          <ExternalLink className="h-3 w-3" />
+        </a>
+      </div>
+    </div>
+  );
+}
 
 export default function FacebookReelsGallery() {
   const [reels, setReels] = useState<FacebookReelItem[]>(INITIAL_REELS);
@@ -66,43 +165,9 @@ export default function FacebookReelsGallery() {
 
         {/* 9:16 Vertical Reels Grid */}
         <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {reels.map((reel) => {
-            const embedUrl = `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(
-              reel.permalink_url
-            )}&show_text=false&autoplay=false`;
-
-            return (
-              <div
-                key={reel.id}
-                className="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-[#faf9f6] transition-shadow duration-200 hover:shadow-md"
-              >
-                <div className="relative aspect-[9/16] w-full bg-slate-900">
-                  <iframe
-                    src={embedUrl}
-                    title={`Dr. Ajay Kumar Facebook Reel ${reel.id}`}
-                    className="h-full w-full border-0"
-                    allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-                    allowFullScreen
-                    loading="lazy"
-                  />
-                </div>
-                <div className="flex items-center justify-between border-t border-slate-200 bg-white px-3.5 py-2.5">
-                  <span className="text-xs font-medium text-slate-500">
-                    Facebook Reel
-                  </span>
-                  <a
-                    href={reel.permalink_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#14468c] hover:text-[#0a2240]"
-                  >
-                    <span>Watch on Facebook</span>
-                    <ExternalLink className="h-3 w-3" />
-                  </a>
-                </div>
-              </div>
-            );
-          })}
+          {reels.map((reel) => (
+            <FacebookReelCard key={reel.id} reel={reel} />
+          ))}
         </div>
 
         {/* View All Videos Button */}

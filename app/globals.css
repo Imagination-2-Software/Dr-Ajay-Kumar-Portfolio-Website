@@ -13,6 +13,8 @@
 
 html {
   scroll-behavior: smooth;
+  max-width: 100%;
+  overflow-x: hidden;
 }
 
 body {
@@ -21,7 +23,29 @@ body {
   font-family: var(--font-sans), "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  max-width: 100%;
   overflow-x: hidden;
+}
+
+@keyframes fade-up-soft {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+main section {
+  animation: fade-up-soft 0.6s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main section {
+    animation: none;
+  }
 }
 
 .font-serif-display {
@@ -36,4 +60,29 @@ body {
 .leaflet-container {
   font-family: var(--font-sans), system-ui, sans-serif;
   z-index: 1;
+}
+
+@keyframes news-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-news-marquee {
+  animation: news-marquee 42s linear infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.news-marquee-wrapper:hover .animate-news-marquee {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-news-marquee {
+    animation: none;
+  }
 }

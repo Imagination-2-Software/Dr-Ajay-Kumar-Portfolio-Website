@@ -69,7 +69,7 @@ export default function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-5 rounded-xl border border-slate-200 bg-white p-6 sm:p-8"
+      className="space-y-5"
     >
       <h2 className="font-serif-display text-2xl font-bold text-[#0a2240]">
         Send an Enquiry

@@ -143,10 +143,14 @@ export default function Navbar() {
         <div className="flex shrink-0 items-center gap-2.5">
           <Link
             href="/appointment"
-            className="hidden items-center gap-2 rounded-full bg-[#0d3b2e] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#114d3c] sm:inline-flex"
+            className="group relative hidden items-center gap-2 overflow-hidden rounded-full border-2 border-[#0d3b2e] bg-transparent px-5 py-2 text-sm font-semibold text-white shadow-sm transition-colors duration-500 hover:text-[#0d3b2e] sm:inline-flex"
           >
-            <Calendar className="h-4 w-4 text-[#86efac]" />
-            <span>Book an Appointment</span>
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-[#0d3b2e] transition-all duration-500 ease-in-out group-hover:-translate-y-full group-hover:rounded-b-[100%]"
+            />
+            <Calendar className="relative z-10 h-4 w-4 text-[#86efac] transition-colors duration-500 group-hover:text-[#0d3b2e]" />
+            <span className="relative z-10">Book an Appointment</span>
           </Link>
 
           <button
@@ -196,10 +200,14 @@ export default function Navbar() {
             <Link
               href="/appointment"
               onClick={() => setMobileOpen(false)}
-              className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-[#0d3b2e] px-5 py-2.5 text-sm font-semibold text-white"
+              className="group relative mt-2 inline-flex items-center justify-center gap-2 overflow-hidden rounded-full border-2 border-[#0d3b2e] bg-transparent px-5 py-2 text-sm font-semibold text-white transition-colors duration-500 hover:text-[#0d3b2e]"
             >
-              <Calendar className="h-4 w-4 text-[#86efac]" />
-              <span>Book an Appointment</span>
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-[#0d3b2e] transition-all duration-500 ease-in-out group-hover:-translate-y-full group-hover:rounded-b-[100%]"
+              />
+              <Calendar className="relative z-10 h-4 w-4 text-[#86efac] transition-colors duration-500 group-hover:text-[#0d3b2e]" />
+              <span className="relative z-10">Book an Appointment</span>
             </Link>
           </nav>
         </div>
