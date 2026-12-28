@@ -3215,6 +3215,11 @@ function ScrollReveal({ children, className = "", delay = 0 }) {
                 setVisible(true);
                 return;
             }
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight) {
+                setVisible(true);
+                return;
+            }
             const observer = new IntersectionObserver({
                 "ScrollReveal.useEffect": (entries)=>{
                     if (entries[0]?.isIntersecting) {
@@ -3223,7 +3228,8 @@ function ScrollReveal({ children, className = "", delay = 0 }) {
                     }
                 }
             }["ScrollReveal.useEffect"], {
-                threshold: 0.15
+                threshold: 0.01,
+                rootMargin: "0px 0px -20px 0px"
             });
             observer.observe(el);
             return ({
@@ -3245,7 +3251,7 @@ function ScrollReveal({ children, className = "", delay = 0 }) {
         children: children
     }, void 0, false, {
         fileName: "[project]/components/ScrollReveal.tsx",
-        lineNumber: 46,
+        lineNumber: 52,
         columnNumber: 5
     }, this);
 }
