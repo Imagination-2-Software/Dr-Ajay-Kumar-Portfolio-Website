@@ -41,16 +41,21 @@ export default function AdminDashboardPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  const loadDashboard = useCallback(async () => {
+  const loadDashboard = useCallback(async (accessToken?: string) => {
     try {
+      const authHeaders: HeadersInit = accessToken
+        ? { Authorization: `Bearer ${accessToken}` }
+        : {};
       const [statsRes, enqRes, apptRes] = await Promise.all([
-        fetch("/api/admin/stats"),
-        fetch("/api/enquiries"),
-        fetch("/api/appointments"),
+        fetch("/api/admin/stats", { headers: authHeaders }),
+        fetch("/api/enquiries", { headers: authHeaders }),
+        fetch("/api/appointments", { headers: authHeaders }),
       ]);
 
       if (statsRes.status === 401 || enqRes.status === 401) {
-        router.push("/admin/login");
+        setError(
+          "Signed in, but your account is not authorized in public.admin_users yet."
+        );
         return;
       }
 
@@ -80,10 +85,10 @@ export default function AdminDashboardPage() {
         return;
       }
 
-      loadDashboard();
+      loadDashboard(session.access_token);
 
       channel = supabase
-        .channel("admin-dashboard-realtime")
+        .channel(`admin-dashboard-realtime-${Date.now()}`)
         .on(
           "postgres_changes",
           { event: "*", schema: "public", table: "enquiries" },

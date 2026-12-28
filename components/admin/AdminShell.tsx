@@ -18,12 +18,8 @@ import {
 } from "lucide-react";
 
 const NAV_ITEMS = [
-  { label: "Dashboard", href: "/admin", icon: LayoutDashboard },
-  { label: "Enquiries", href: "/admin/enquiries", icon: Inbox },
   { label: "Appointments", href: "/admin/appointments", icon: CalendarCheck },
-  { label: "Patient Feedback", href: "/admin/feedback", icon: MessageSquareHeart },
-  { label: "Contact Messages", href: "/admin/contacts", icon: Mail },
-  { label: "Settings", href: "/admin/settings", icon: Settings },
+  { label: "Contacts", href: "/admin/contacts", icon: Mail },
 ];
 
 export default function AdminShell({

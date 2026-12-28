@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import Link from "next/link";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
+import { createClient } from "@/lib/supabase/client";
+import AdminShell from "@/components/admin/AdminShell";
+import { Search } from "lucide-react";
 
 interface AppointmentRow {
   id: string;
@@ -22,26 +24,52 @@ export default function AdminAppointmentsPage() {
   const router = useRouter();
   const [rows, setRows] = useState<AppointmentRow[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [search, setSearch] = useState("");
+  const [statusFilter, setStatusFilter] = useState("All");
+  const [accessToken, setAccessToken] = useState<string | null>(null);
+
+  const loadAppointments = useCallback(async (token: string) => {
+    try {
+      const res = await fetch("/api/appointments", {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (res.status === 401) {
+        setError(
+          "Signed in, but your account is not authorized in public.admin_users yet."
+        );
+        return;
+      }
+      const json = await res.json();
+      if (json?.data) setRows(json.data);
+      else if (json?.error) setError(json.error);
+    } catch {
+      setError("Unable to load appointments.");
+    } finally {
+      setLoading(false);
+    }
+  }, []);
 
   useEffect(() => {
-    fetch("/api/appointments")
-      .then((res) => {
-        if (res.status === 401) {
-          router.push("/admin/login");
-          return null;
-        }
-        return res.json();
-      })
-      .then((json) => {
-        if (json?.data) setRows(json.data);
-      })
-      .finally(() => setLoading(false));
-  }, [router]);
+    const supabase = createClient();
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      if (!session) {
+        router.replace("/admin/login");
+        return;
+      }
+      setAccessToken(session.access_token);
+      loadAppointments(session.access_token);
+    });
+  }, [loadAppointments, router]);
 
   async function updateStatus(id: string, status: AppointmentRow["status"]) {
+    const headers: HeadersInit = {
+      "Content-Type": "application/json",
+      ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
+    };
     const res = await fetch("/api/appointments", {
       method: "PATCH",
-      headers: { "Content-Type": "application/json" },
+      headers,
       body: JSON.stringify({ id, status }),
     });
     if (res.ok) {
@@ -51,88 +79,107 @@ export default function AdminAppointmentsPage() {
     }
   }
 
+  const filtered = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return rows.filter((r) => {
+      const matchesSearch =
+        !q ||
+        r.patient_name.toLowerCase().includes(q) ||
+        r.phone.toLowerCase().includes(q) ||
+        r.hospital.toLowerCase().includes(q);
+      const matchesStatus = statusFilter === "All" || r.status === statusFilter;
+      return matchesSearch && matchesStatus;
+    });
+  }, [rows, search, statusFilter]);
+
   return (
-    <div className="min-h-screen bg-[#faf9f6]">
-      <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex h-16 max-w-7xl items-center gap-6 px-4 sm:px-6 lg:px-8">
-          <span className="font-serif-display text-xl font-bold text-[#0a2240]">
-            Admin Portal
-          </span>
-          <nav className="flex gap-4 text-sm font-medium">
-            <Link href="/admin" className="text-slate-600 hover:text-[#0a2240]">
-              Enquiries
-            </Link>
-            <Link
-              href="/admin/appointments"
-              className="text-[#0a2240] underline"
-            >
-              Appointments
-            </Link>
-            <Link
-              href="/admin/feedback"
-              className="text-slate-600 hover:text-[#0a2240]"
-            >
-              Feedback
-            </Link>
-          </nav>
+    <AdminShell
+      title="Appointments"
+      subtitle="Manage patient appointment requests from Supabase"
+    >
+      {error && (
+        <p className="mb-4 rounded border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          {error}
+        </p>
+      )}
+
+      <div className="mb-5 flex flex-col gap-3 border border-slate-200 bg-white p-4 sm:flex-row">
+        <div className="relative flex-1">
+          <Search className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <input
+            type="text"
+            placeholder="Search by patient name, phone, or hospital..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="w-full rounded border border-slate-300 py-2 pr-3 pl-9 text-sm focus:border-[#14468c] focus:outline-none"
+          />
         </div>
-      </header>
+        <select
+          value={statusFilter}
+          onChange={(e) => setStatusFilter(e.target.value)}
+          className="rounded border border-slate-300 px-3 py-2 text-sm focus:border-[#14468c] focus:outline-none"
+        >
+          <option value="All">All Statuses</option>
+          <option value="Pending">Pending</option>
+          <option value="Confirmed">Confirmed</option>
+          <option value="Cancelled">Cancelled</option>
+        </select>
+      </div>
 
-      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <h1 className="font-serif-display text-3xl font-bold text-[#0a2240]">
-          Appointment Requests
-        </h1>
-
-        {loading ? (
-          <p className="mt-6 text-sm text-slate-500">Loading appointments...</p>
-        ) : rows.length === 0 ? (
-          <p className="mt-6 text-sm text-slate-600">
-            No appointment requests found.
-          </p>
-        ) : (
-          <div className="mt-6 overflow-x-auto rounded-xl border border-slate-200 bg-white">
-            <table className="w-full text-left text-sm">
-              <thead className="border-b border-slate-200 bg-slate-50 text-xs text-slate-600 uppercase">
+      <div className="border border-slate-200 bg-white">
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-sm">
+            <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600 uppercase">
+              <tr>
+                <th className="px-4 py-3">Patient</th>
+                <th className="px-4 py-3">Hospital</th>
+                <th className="px-4 py-3">Date &amp; Time</th>
+                <th className="px-4 py-3">Reason</th>
+                <th className="px-4 py-3">Status</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {loading ? (
                 <tr>
-                  <th className="px-4 py-3">Patient</th>
-                  <th className="px-4 py-3">Hospital</th>
-                  <th className="px-4 py-3">Date &amp; Time</th>
-                  <th className="px-4 py-3">Reason</th>
-                  <th className="px-4 py-3">Status</th>
+                  <td colSpan={5} className="px-4 py-8 text-center text-slate-500">
+                    Loading appointments...
+                  </td>
                 </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-200">
-                {rows.map((r) => (
-                  <tr key={r.id} className="align-top">
+              ) : filtered.length === 0 ? (
+                <tr>
+                  <td colSpan={5} className="px-4 py-8 text-center text-slate-500">
+                    No appointments found.
+                  </td>
+                </tr>
+              ) : (
+                filtered.map((item) => (
+                  <tr key={item.id} className="hover:bg-slate-50">
                     <td className="px-4 py-3">
-                      <p className="font-medium text-[#0a2240]">
-                        {r.patient_name}
+                      <p className="font-semibold text-[#0a2240]">
+                        {item.patient_name}
                       </p>
-                      <p className="text-xs text-slate-500">{r.phone}</p>
+                      <p className="text-xs text-slate-500">{item.phone}</p>
                     </td>
                     <td className="px-4 py-3 text-xs text-slate-700">
-                      {r.hospital}
+                      {item.hospital}
                     </td>
                     <td className="px-4 py-3 text-xs text-slate-700">
-                      <div>{r.preferred_date}</div>
-                      <div className="text-slate-500">{r.preferred_time}</div>
+                      <div>{item.preferred_date}</div>
+                      <div className="text-slate-400">{item.preferred_time}</div>
                     </td>
                     <td className="px-4 py-3 text-xs text-slate-700">
-                      <p className="font-medium">{r.reason}</p>
-                      {r.message && (
-                        <p className="mt-1 text-slate-500">{r.message}</p>
-                      )}
+                      {item.reason}
                     </td>
                     <td className="px-4 py-3">
                       <select
-                        value={r.status}
+                        value={item.status}
                         onChange={(e) =>
                           updateStatus(
-                            r.id,
+                            item.id,
                             e.target.value as AppointmentRow["status"]
                           )
                         }
-                        className="rounded border border-slate-300 px-2 py-1 text-xs"
+                        className="rounded border border-slate-300 bg-white px-2.5 py-1 text-xs font-medium text-slate-700"
                       >
                         <option value="Pending">Pending</option>
                         <option value="Confirmed">Confirmed</option>
@@ -140,12 +187,12 @@ export default function AdminAppointmentsPage() {
                       </select>
                     </td>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </main>
-    </div>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </AdminShell>
   );
 }

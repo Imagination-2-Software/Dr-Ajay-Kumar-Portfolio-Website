@@ -1,3 +1,4 @@
+import { headers } from "next/headers";
 import { createServerSupabase, createServiceRoleSupabase } from "@/lib/supabase/server";
 
 export async function requireAdmin() {
@@ -6,10 +7,23 @@ export async function requireAdmin() {
     return null;
   }
 
-  const {
+  let {
     data: { user },
     error: authError,
   } = await supabase.auth.getUser();
+
+  if (authError || !user) {
+    const reqHeaders = await headers();
+    const authHeader = reqHeaders.get("authorization");
+    const token = authHeader?.startsWith("Bearer ")
+      ? authHeader.slice(7)
+      : null;
+    if (token) {
+      const tokenResult = await supabase.auth.getUser(token);
+      user = tokenResult.data.user;
+      authError = tokenResult.error;
+    }
+  }
 
   if (authError || !user) {
     return null;

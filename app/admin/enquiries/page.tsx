@@ -29,12 +29,18 @@ export default function AdminEnquiriesPage() {
   const [dateFilter, setDateFilter] = useState("");
   const [page, setPage] = useState(1);
   const [selected, setSelected] = useState<Enquiry | null>(null);
+  const [accessToken, setAccessToken] = useState<string | null>(null);
 
-  const loadEnquiries = useCallback(async () => {
+  const loadEnquiries = useCallback(async (token?: string) => {
     try {
-      const res = await fetch("/api/enquiries");
+      const headers: HeadersInit = token
+        ? { Authorization: `Bearer ${token}` }
+        : {};
+      const res = await fetch("/api/enquiries", { headers });
       if (res.status === 401) {
-        router.push("/admin/login");
+        setError(
+          "Signed in, but your account is not authorized in public.admin_users yet."
+        );
         return;
       }
       const json = await res.json();
@@ -45,25 +51,19 @@ export default function AdminEnquiriesPage() {
     } finally {
       setLoading(false);
     }
-  }, [router]);
+  }, []);
 
   useEffect(() => {
-    loadEnquiries();
-
     const supabase = createClient();
-    const channel = supabase
-      .channel("admin-enquiries-realtime")
-      .on(
-        "postgres_changes",
-        { event: "*", schema: "public", table: "enquiries" },
-        () => loadEnquiries()
-      )
-      .subscribe();
-
-    return () => {
-      supabase.removeChannel(channel);
-    };
-  }, [loadEnquiries]);
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      if (!session) {
+        router.replace("/admin/login");
+        return;
+      }
+      setAccessToken(session.access_token);
+      loadEnquiries(session.access_token);
+    });
+  }, [loadEnquiries, router]);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -88,7 +88,10 @@ export default function AdminEnquiriesPage() {
   async function updateStatus(id: string, status: Enquiry["status"]) {
     const res = await fetch("/api/enquiries", {
       method: "PATCH",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
+      },
       body: JSON.stringify({ id, status }),
     });
     if (res.ok) {
@@ -107,6 +110,7 @@ export default function AdminEnquiriesPage() {
     }
     const res = await fetch(`/api/enquiries?id=${encodeURIComponent(id)}`, {
       method: "DELETE",
+      headers: accessToken ? { Authorization: `Bearer ${accessToken}` } : {},
     });
     if (res.ok) {
       setEnquiries((prev) => prev.filter((item) => item.id !== id));
