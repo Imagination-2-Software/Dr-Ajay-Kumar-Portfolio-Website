@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ExternalLink, Facebook, Loader2 } from "lucide-react";
+import { ChevronLeft, ChevronRight, ExternalLink, Facebook, Loader2 } from "lucide-react";
 import type { FacebookReelItem } from "@/app/api/facebook-reels/route";
 
 const FACEBOOK_PAGE_URL =
@@ -146,6 +146,8 @@ function FacebookReelCard({ reel }: { reel: FacebookReelItem }) {
 
 export default function FacebookReelsGallery() {
   const [reels, setReels] = useState<FacebookReelItem[]>(INITIAL_REELS);
+  const mobileSliderRef = useRef<HTMLDivElement>(null);
+  const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -163,6 +165,29 @@ export default function FacebookReelsGallery() {
     };
   }, []);
 
+  useEffect(() => {
+    if (isPaused) return;
+    const interval = setInterval(() => {
+      const el = mobileSliderRef.current;
+      if (!el) return;
+      const maxScroll = el.scrollWidth - el.clientWidth;
+      if (maxScroll <= 0) return;
+      if (el.scrollLeft >= maxScroll - 10) {
+        el.scrollTo({ left: 0, behavior: "smooth" });
+      } else {
+        el.scrollBy({ left: 236, behavior: "smooth" });
+      }
+    }, 4000);
+    return () => clearInterval(interval);
+  }, [isPaused]);
+
+  function slideMobile(direction: "prev" | "next") {
+    const el = mobileSliderRef.current;
+    if (!el) return;
+    const delta = direction === "next" ? 236 : -236;
+    el.scrollBy({ left: delta, behavior: "smooth" });
+  }
+
   return (
     <section className="border-b border-slate-200/80 bg-white py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -178,8 +203,47 @@ export default function FacebookReelsGallery() {
           </p>
         </div>
 
-        {/* 9:16 Vertical Reels Grid */}
-        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {/* Mobile & Tablet: One-Line Horizontal Slider with Prev/Next + Auto-Slide */}
+        <div
+          className="relative mt-10 lg:hidden"
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+          onTouchStart={() => setIsPaused(true)}
+          onTouchEnd={() => setIsPaused(false)}
+        >
+          <div
+            ref={mobileSliderRef}
+            className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
+            {reels.map((reel) => (
+              <div key={reel.id} className="w-[220px] shrink-0 snap-center">
+                <FacebookReelCard reel={reel} />
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-4 flex items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={() => slideMobile("prev")}
+              aria-label="Previous video"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-300 bg-white text-[#0a2240] shadow-xs transition-colors hover:bg-slate-50"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => slideMobile("next")}
+              aria-label="Next video"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-300 bg-white text-[#0a2240] shadow-xs transition-colors hover:bg-slate-50"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+
+        {/* Desktop: 9:16 Vertical Reels Grid (Unchanged) */}
+        <div className="mt-10 hidden gap-6 lg:grid lg:grid-cols-4">
           {reels.map((reel) => (
             <FacebookReelCard key={reel.id} reel={reel} />
           ))}

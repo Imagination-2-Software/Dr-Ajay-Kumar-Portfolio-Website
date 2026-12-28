@@ -35,8 +35,7 @@ export default function GooglePatientReviews() {
   }, []);
 
   const mapsUrl =
-    data?.googleMapsUri ||
-    "https://www.google.com/maps/search/dr+ajay+kumar/@25.3102488,82.985224,13z";
+    data?.googleMapsUri || "https://share.google/2cyxxE2BcmqGwnHJa";
 
   return (
     <section
