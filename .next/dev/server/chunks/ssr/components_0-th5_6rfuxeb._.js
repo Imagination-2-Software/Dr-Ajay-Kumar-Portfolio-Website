@@ -27,9 +27,26 @@ function HospitalsMap({ hospitals }) {
                 25.3176,
                 82.9739
             ], 12);
-            L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-                attribution: "&copy; OpenStreetMap contributors"
+            L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+                attribution: "&copy; OpenStreetMap contributors",
+                maxZoom: 19
             }).addTo(mapInstance);
+            const bounds = L.latLngBounds(hospitals.map((h)=>[
+                    h.lat,
+                    h.lng
+                ]));
+            if (bounds.isValid()) {
+                mapInstance.fitBounds(bounds, {
+                    padding: [
+                        50,
+                        50
+                    ],
+                    maxZoom: 12
+                });
+            }
+            setTimeout(()=>{
+                mapInstance?.invalidateSize();
+            }, 250);
             hospitals.forEach((h)=>{
                 const marker = L.circleMarker([
                     h.lat,
@@ -72,7 +89,7 @@ function HospitalsMap({ hospitals }) {
         "aria-label": "Interactive map of Dr. Ajay Kumar's affiliated hospitals"
     }, void 0, false, {
         fileName: "[project]/components/HospitalsMap.tsx",
-        lineNumber: 78,
+        lineNumber: 88,
         columnNumber: 5
     }, this);
 }

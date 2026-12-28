@@ -32,9 +32,19 @@ export default function HospitalsMap({
 
       mapInstance = L.map(containerRef.current).setView([25.3176, 82.9739], 12);
 
-      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
         attribution: "&copy; OpenStreetMap contributors",
+        maxZoom: 19,
       }).addTo(mapInstance);
+
+      const bounds = L.latLngBounds(hospitals.map((h) => [h.lat, h.lng]));
+      if (bounds.isValid()) {
+        mapInstance.fitBounds(bounds, { padding: [50, 50], maxZoom: 12 });
+      }
+
+      setTimeout(() => {
+        mapInstance?.invalidateSize();
+      }, 250);
 
       hospitals.forEach((h) => {
         const marker = L.circleMarker([h.lat, h.lng], {

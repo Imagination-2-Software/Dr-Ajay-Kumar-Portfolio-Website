@@ -4163,6 +4163,10 @@ main section img {
   z-index: 1;
 }
 
+.leaflet-container img {
+  animation: none !important;
+}
+
 @keyframes news-marquee {
   0% {
     transform: translateX(0);
