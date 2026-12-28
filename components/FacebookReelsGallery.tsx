@@ -175,7 +175,7 @@ export default function FacebookReelsGallery() {
       if (el.scrollLeft >= maxScroll - 10) {
         el.scrollTo({ left: 0, behavior: "smooth" });
       } else {
-        el.scrollBy({ left: 236, behavior: "smooth" });
+        el.scrollBy({ left: 296, behavior: "smooth" });
       }
     }, 4000);
     return () => clearInterval(interval);
@@ -184,7 +184,7 @@ export default function FacebookReelsGallery() {
   function slideMobile(direction: "prev" | "next") {
     const el = mobileSliderRef.current;
     if (!el) return;
-    const delta = direction === "next" ? 236 : -236;
+    const delta = direction === "next" ? 296 : -296;
     el.scrollBy({ left: delta, behavior: "smooth" });
   }
 
@@ -216,7 +216,7 @@ export default function FacebookReelsGallery() {
             className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             {reels.map((reel) => (
-              <div key={reel.id} className="w-[220px] shrink-0 snap-center">
+              <div key={reel.id} className="w-[280px] shrink-0 snap-center">
                 <FacebookReelCard reel={reel} />
               </div>
             ))}
