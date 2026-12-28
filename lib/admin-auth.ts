@@ -16,11 +16,21 @@ export async function requireAdmin() {
   }
 
   const db = createServiceRoleSupabase() ?? supabase;
-  const { data: adminRecord, error: adminError } = await db
+  let { data: adminRecord, error: adminError } = await db
     .from("admin_users")
     .select("user_id, email")
     .eq("user_id", user.id)
     .maybeSingle();
+
+  if (!adminRecord && user.email) {
+    const byEmail = await db
+      .from("admin_users")
+      .select("user_id, email")
+      .eq("email", user.email)
+      .maybeSingle();
+    adminRecord = byEmail.data;
+    adminError = byEmail.error;
+  }
 
   if (adminError || !adminRecord) {
     return null;
