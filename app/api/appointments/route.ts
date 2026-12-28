@@ -10,23 +10,7 @@ const ALLOWED_HOSPITALS = [
   "Chandrawati Devi Chikitsalay & Cancer Centre",
 ];
 
-async function verifyAdmin() {
-  const supabase = await createServerSupabase();
-  if (!supabase) return null;
-
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) return null;
-
-  const { data: admin } = await supabase
-    .from("admin_users")
-    .select("user_id")
-    .eq("user_id", user.id)
-    .maybeSingle();
-
-  return admin ? supabase : null;
-}
+import { requireAdmin } from "@/lib/admin-auth";
 
 export async function POST(request: Request) {
   try {
@@ -100,10 +84,11 @@ export async function POST(request: Request) {
 }
 
 export async function GET() {
-  const adminClient = await verifyAdmin();
-  if (!adminClient) {
+  const auth = await requireAdmin();
+  if (!auth) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
+  const adminClient = auth.db;
 
   const { data, error } = await adminClient
     .from("appointments")
@@ -118,10 +103,11 @@ export async function GET() {
 }
 
 export async function PATCH(request: Request) {
-  const adminClient = await verifyAdmin();
-  if (!adminClient) {
+  const auth = await requireAdmin();
+  if (!auth) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
+  const adminClient = auth.db;
 
   const { id, status } = await request.json();
   if (!id || !["Pending", "Confirmed", "Cancelled"].includes(status)) {
