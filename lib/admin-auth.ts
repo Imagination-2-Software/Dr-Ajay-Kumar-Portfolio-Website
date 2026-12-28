@@ -1,4 +1,5 @@
 import { headers } from "next/headers";
+import { createClient } from "@supabase/supabase-js";
 import { createServerSupabase, createServiceRoleSupabase } from "@/lib/supabase/server";
 
 export async function requireAdmin() {
@@ -12,12 +13,11 @@ export async function requireAdmin() {
     error: authError,
   } = await supabase.auth.getUser();
 
+  let token: string | null = null;
   if (authError || !user) {
     const reqHeaders = await headers();
     const authHeader = reqHeaders.get("authorization");
-    const token = authHeader?.startsWith("Bearer ")
-      ? authHeader.slice(7)
-      : null;
+    token = authHeader?.startsWith("Bearer ") ? authHeader.slice(7) : null;
     if (token) {
       const tokenResult = await supabase.auth.getUser(token);
       user = tokenResult.data.user;
@@ -29,8 +29,22 @@ export async function requireAdmin() {
     return null;
   }
 
-  const db = createServiceRoleSupabase() ?? supabase;
-  let { data: adminRecord, error: adminError } = await db
+  const serviceClient = createServiceRoleSupabase();
+  const authedClient =
+    !serviceClient &&
+    token &&
+    process.env.NEXT_PUBLIC_SUPABASE_URL &&
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+      ? createClient(
+          process.env.NEXT_PUBLIC_SUPABASE_URL,
+          process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+          { global: { headers: { Authorization: `Bearer ${token}` } } }
+        )
+      : null;
+
+  const db = serviceClient ?? authedClient ?? supabase;
+
+  let { data: adminRecord } = await db
     .from("admin_users")
     .select("user_id, email")
     .eq("user_id", user.id)
@@ -43,10 +57,9 @@ export async function requireAdmin() {
       .eq("email", user.email)
       .maybeSingle();
     adminRecord = byEmail.data;
-    adminError = byEmail.error;
   }
 
-  if (adminError || !adminRecord) {
+  if (!adminRecord) {
     return null;
   }
 
