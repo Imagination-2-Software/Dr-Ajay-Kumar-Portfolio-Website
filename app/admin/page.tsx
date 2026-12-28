@@ -71,32 +71,43 @@ export default function AdminDashboardPage() {
   }, [router]);
 
   useEffect(() => {
-    loadDashboard();
-
     const supabase = createClient();
-    const channel = supabase
-      .channel("admin-dashboard-realtime")
-      .on(
-        "postgres_changes",
-        { event: "*", schema: "public", table: "enquiries" },
-        () => loadDashboard()
-      )
-      .on(
-        "postgres_changes",
-        { event: "*", schema: "public", table: "appointments" },
-        () => loadDashboard()
-      )
-      .on(
-        "postgres_changes",
-        { event: "*", schema: "public", table: "feedback" },
-        () => loadDashboard()
-      )
-      .subscribe();
+    let channel: ReturnType<typeof supabase.channel> | null = null;
+
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      if (!session) {
+        router.replace("/admin/login");
+        return;
+      }
+
+      loadDashboard();
+
+      channel = supabase
+        .channel("admin-dashboard-realtime")
+        .on(
+          "postgres_changes",
+          { event: "*", schema: "public", table: "enquiries" },
+          () => loadDashboard()
+        )
+        .on(
+          "postgres_changes",
+          { event: "*", schema: "public", table: "appointments" },
+          () => loadDashboard()
+        )
+        .on(
+          "postgres_changes",
+          { event: "*", schema: "public", table: "feedback" },
+          () => loadDashboard()
+        )
+        .subscribe();
+    });
 
     return () => {
-      supabase.removeChannel(channel);
+      if (channel) {
+        supabase.removeChannel(channel);
+      }
     };
-  }, [loadDashboard]);
+  }, [loadDashboard, router]);
 
   const statItems = [
     {
