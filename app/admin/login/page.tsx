@@ -27,8 +27,7 @@ export default function AdminLoginPage() {
         setError(authError.message);
         return;
       }
-      router.push("/admin");
-      router.refresh();
+      window.location.href = "/admin";
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "Authentication unavailable."
