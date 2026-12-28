@@ -469,6 +469,7 @@
       --tw-rotate-z: initial;
       --tw-skew-x: initial;
       --tw-skew-y: initial;
+      --tw-scroll-snap-strictness: proximity;
       --tw-space-y-reverse: 0;
       --tw-divide-y-reverse: 0;
       --tw-border-style: solid;
@@ -1462,6 +1463,22 @@
     width: calc(var(--spacing) * 96);
   }
 
+  .w-\[220px\] {
+    width: 220px;
+  }
+
+  .w-\[260px\] {
+    width: 260px;
+  }
+
+  .w-\[280px\] {
+    width: 280px;
+  }
+
+  .w-\[290px\] {
+    width: 290px;
+  }
+
   .w-\[300px\] {
     width: 300px;
   }
@@ -1592,6 +1609,22 @@
 
   .animate-spin {
     animation: var(--animate-spin);
+  }
+
+  .snap-x {
+    scroll-snap-type: x var(--tw-scroll-snap-strictness);
+  }
+
+  .snap-mandatory {
+    --tw-scroll-snap-strictness: mandatory;
+  }
+
+  .snap-center {
+    scroll-snap-align: center;
+  }
+
+  .\[scrollbar-width\:none\] {
+    scrollbar-width: none;
   }
 
   .grid-cols-1 {
@@ -1952,6 +1985,16 @@
 
   .border-white {
     border-color: var(--color-white);
+  }
+
+  .border-white\/10 {
+    border-color: #ffffff1a;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .border-white\/10 {
+      border-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+    }
   }
 
   .border-white\/15 {
@@ -2721,6 +2764,10 @@
     padding-top: calc(var(--spacing) * 7);
   }
 
+  .pt-8 {
+    padding-top: calc(var(--spacing) * 8);
+  }
+
   .pt-16 {
     padding-top: calc(var(--spacing) * 16);
   }
@@ -2735,6 +2782,10 @@
 
   .pr-10 {
     padding-right: calc(var(--spacing) * 10);
+  }
+
+  .pb-2 {
+    padding-bottom: calc(var(--spacing) * 2);
   }
 
   .pb-3 {
@@ -3675,6 +3726,10 @@
       width: 320px;
     }
 
+    .sm\:w-\[330px\] {
+      width: 330px;
+    }
+
     .sm\:w-\[380px\] {
       width: 380px;
     }
@@ -3879,6 +3934,10 @@
       display: flex;
     }
 
+    .lg\:grid {
+      display: grid;
+    }
+
     .lg\:hidden {
       display: none;
     }
@@ -4071,6 +4130,10 @@
       grid-template-columns: repeat(5, minmax(0, 1fr));
     }
   }
+
+  .\[\&\:\:-webkit-scrollbar\]\:hidden::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 :root {
@@ -4252,6 +4315,12 @@ main section img {
 @property --tw-skew-y {
   syntax: "*";
   inherits: false
+}
+
+@property --tw-scroll-snap-strictness {
+  syntax: "*";
+  inherits: false;
+  initial-value: proximity;
 }
 
 @property --tw-space-y-reverse {
