@@ -8,6 +8,8 @@ export async function requireAdmin() {
     return null;
   }
 
+  const serviceClient = createServiceRoleSupabase();
+
   let {
     data: { user },
     error: authError,
@@ -22,14 +24,17 @@ export async function requireAdmin() {
       const tokenResult = await supabase.auth.getUser(token);
       user = tokenResult.data.user;
       authError = tokenResult.error;
+      if ((authError || !user) && serviceClient) {
+        const svcResult = await serviceClient.auth.getUser(token);
+        user = svcResult.data.user;
+        authError = svcResult.error;
+      }
     }
   }
 
   if (authError || !user) {
     return null;
   }
-
-  const serviceClient = createServiceRoleSupabase();
   const authedClient =
     !serviceClient &&
     token &&
@@ -59,7 +64,11 @@ export async function requireAdmin() {
     adminRecord = byEmail.data;
   }
 
-  if (!adminRecord && user.email?.toLowerCase() === "kumardrajay48@gmail.com") {
+  if (
+    !adminRecord &&
+    (user.email?.toLowerCase() === "drajaykumar@admin.com" ||
+      user.email?.toLowerCase() === "kumardrajay48@gmail.com")
+  ) {
     adminRecord = { user_id: user.id, email: user.email };
   }
 

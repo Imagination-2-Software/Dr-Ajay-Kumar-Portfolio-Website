@@ -18,7 +18,8 @@ export async function POST(request: Request) {
       );
     }
 
-    const serviceClient = createServiceRoleSupabase();
+    const serviceClient =
+      createServiceRoleSupabase() ?? (await createServerSupabase());
     if (!serviceClient) {
       return NextResponse.json(
         { error: "Database is not configured yet." },

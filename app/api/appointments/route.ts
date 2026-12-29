@@ -47,7 +47,8 @@ export async function POST(request: Request) {
       );
     }
 
-    const serviceClient = createServiceRoleSupabase();
+    const serviceClient =
+      createServiceRoleSupabase() ?? (await createServerSupabase());
     if (!serviceClient) {
       return NextResponse.json(
         {
@@ -63,16 +64,17 @@ export async function POST(request: Request) {
       phone: String(phone).trim(),
       email: email ? String(email).trim() : null,
       hospital: String(hospital),
+      appointment_date: String(preferred_date),
       preferred_date: String(preferred_date),
       preferred_time: String(preferred_time),
       reason: String(reason).trim(),
       message: message ? String(message).trim() : null,
-      status: "Pending",
+      status: "pending",
     });
 
     if (error) {
       return NextResponse.json(
-        { error: "Failed to save appointment request." },
+        { error: error.message || "Failed to save appointment request." },
         { status: 500 }
       );
     }

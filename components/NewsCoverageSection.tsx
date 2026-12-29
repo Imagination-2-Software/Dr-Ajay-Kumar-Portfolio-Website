@@ -1,5 +1,8 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 
 interface NewsPublication {
   serial: string;
@@ -203,6 +206,16 @@ function NewsCard({
 }
 
 export default function NewsCoverageSection() {
+  const [mobileIndex, setMobileIndex] = useState(0);
+
+  function prevCard() {
+    setMobileIndex((i) => (i === 0 ? PUBLICATIONS.length - 1 : i - 1));
+  }
+
+  function nextCard() {
+    setMobileIndex((i) => (i === PUBLICATIONS.length - 1 ? 0 : i + 1));
+  }
+
   return (
     <section
       aria-label="Dr. Ajay Kumar in the News"
@@ -221,8 +234,36 @@ export default function NewsCoverageSection() {
         </p>
       </div>
 
-      {/* Seamless Infinite Horizontal Carousel */}
-      <div className="news-marquee-wrapper relative mt-10 w-full overflow-hidden">
+      {/* Mobile Only: 1 Card at a Time with Left/Right Arrows */}
+      <div className="mt-10 px-4 md:hidden">
+        <div className="mx-auto flex max-w-[330px] justify-center">
+          <NewsCard item={PUBLICATIONS[mobileIndex]} />
+        </div>
+        <div className="mt-5 flex items-center justify-center gap-4">
+          <button
+            type="button"
+            onClick={prevCard}
+            aria-label="Previous news card"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-300 bg-white text-[#0a2240] shadow-xs transition-colors hover:bg-slate-50"
+          >
+            <ChevronLeft className="h-5 w-5" />
+          </button>
+          <span className="text-xs font-semibold text-slate-500">
+            {mobileIndex + 1} / {PUBLICATIONS.length}
+          </span>
+          <button
+            type="button"
+            onClick={nextCard}
+            aria-label="Next news card"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-300 bg-white text-[#0a2240] shadow-xs transition-colors hover:bg-slate-50"
+          >
+            <ChevronRight className="h-5 w-5" />
+          </button>
+        </div>
+      </div>
+
+      {/* Desktop & Tablet: Seamless Infinite Horizontal Carousel (Unchanged) */}
+      <div className="news-marquee-wrapper relative mt-10 hidden w-full overflow-hidden md:block">
         <div className="animate-news-marquee flex w-max gap-6 px-3">
           {PUBLICATIONS.map((item) => (
             <NewsCard key={item.serial} item={item} />

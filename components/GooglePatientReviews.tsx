@@ -1,6 +1,7 @@
 "use client";
 
-import { ExternalLink, Star } from "lucide-react";
+import { useState } from "react";
+import { ChevronLeft, ChevronRight, ExternalLink, Star } from "lucide-react";
 
 interface PatientReview {
   authorName: string;
@@ -129,6 +130,27 @@ const VERIFIED_GOOGLE_REVIEWS: PatientReview[] = [
 ];
 
 export default function GooglePatientReviews() {
+  const [mobileIndex, setMobileIndex] = useState(0);
+  const activeReview = VERIFIED_GOOGLE_REVIEWS[mobileIndex];
+  const activeInitials = activeReview.authorName
+    .split(" ")
+    .map((n) => n[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+
+  function prevReview() {
+    setMobileIndex((i) =>
+      i === 0 ? VERIFIED_GOOGLE_REVIEWS.length - 1 : i - 1
+    );
+  }
+
+  function nextReview() {
+    setMobileIndex((i) =>
+      i === VERIFIED_GOOGLE_REVIEWS.length - 1 ? 0 : i + 1
+    );
+  }
+
   return (
     <section
       aria-label="Google Patient Reviews"
@@ -168,8 +190,84 @@ export default function GooglePatientReviews() {
         </div>
       </div>
 
-      {/* Continuous Right-to-Left Marquee (Pauses on Hover) */}
-      <div className="news-marquee-wrapper mt-10 w-full overflow-hidden">
+      {/* Mobile Only: 1 Review Card at a Time with Left/Right Arrows */}
+      <div className="mt-10 px-4 md:hidden">
+        <article className="mx-auto flex w-full max-w-[330px] flex-col justify-between rounded-xl bg-white p-6 text-slate-800 shadow-sm">
+          <div>
+            <div className="flex items-center justify-between">
+              <span
+                aria-hidden="true"
+                className="font-serif text-3xl leading-none font-bold text-[#E5C158]"
+              >
+                &ldquo;
+              </span>
+              <div className="flex items-center gap-0.5 text-amber-500">
+                {Array.from({ length: activeReview.rating }).map((_, i) => (
+                  <Star key={i} className="h-3.5 w-3.5 fill-current" />
+                ))}
+              </div>
+            </div>
+
+            <p className="mt-3 text-sm leading-relaxed text-slate-600">
+              {activeReview.text}
+            </p>
+          </div>
+
+          <div className="mt-6 border-t border-slate-100 pt-4">
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#102F59] text-xs font-bold text-white">
+                {activeInitials}
+              </div>
+              <div className="min-w-0">
+                <p className="truncate text-sm font-bold text-[#102F59]">
+                  {activeReview.authorName}
+                </p>
+                <p className="text-xs text-slate-500">
+                  {activeReview.relativeTime}
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-3 flex items-center justify-between text-[11px] text-slate-400">
+              <span>Google Maps</span>
+              <a
+                href={GOOGLE_MAPS_LINK}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-medium text-[#14468c] hover:underline"
+              >
+                <span>View on Google</span>
+                <ExternalLink className="h-3 w-3" />
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <div className="mt-5 flex items-center justify-center gap-4">
+          <button
+            type="button"
+            onClick={prevReview}
+            aria-label="Previous review"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-white/10 text-white transition-colors hover:bg-white/20"
+          >
+            <ChevronLeft className="h-5 w-5" />
+          </button>
+          <span className="text-xs font-semibold text-slate-300">
+            {mobileIndex + 1} / {VERIFIED_GOOGLE_REVIEWS.length}
+          </span>
+          <button
+            type="button"
+            onClick={nextReview}
+            aria-label="Next review"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-white/10 text-white transition-colors hover:bg-white/20"
+          >
+            <ChevronRight className="h-5 w-5" />
+          </button>
+        </div>
+      </div>
+
+      {/* Desktop & Tablet: Continuous Right-to-Left Marquee (Unchanged) */}
+      <div className="news-marquee-wrapper mt-10 hidden w-full overflow-hidden md:block">
         <div
           className="animate-news-marquee flex w-max gap-6 px-4"
           style={{ animationDuration: "55s" }}
