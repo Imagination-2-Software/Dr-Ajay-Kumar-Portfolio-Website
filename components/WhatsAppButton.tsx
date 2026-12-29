@@ -16,7 +16,7 @@ export default function WhatsAppButton() {
         type="button"
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         aria-label="Scroll to top"
-        className="flex h-11 w-11 items-center justify-center rounded-md bg-[#0b74d4] text-white shadow-lg transition-transform duration-200 hover:scale-105 hover:bg-[#0960b0] focus:outline-none focus:ring-2 focus:ring-[#0b74d4] focus:ring-offset-2"
+        className="flex h-11 w-11 items-center justify-center rounded-full bg-[#0b74d4] text-white shadow-lg transition-transform duration-200 hover:scale-105 hover:bg-[#0960b0] focus:outline-none focus:ring-2 focus:ring-[#0b74d4] focus:ring-offset-2"
       >
         <ChevronUp className="h-5 w-5 stroke-[2.5]" />
       </button>
