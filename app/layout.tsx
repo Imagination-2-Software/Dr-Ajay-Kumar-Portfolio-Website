@@ -35,8 +35,8 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://drajaykumar.in";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   icons: {
-    icon: "/images/dr-ajay-kumar-profile.jpg",
-    apple: "/images/dr-ajay-kumar-profile.jpg",
+    icon: "/favicon-circle.png",
+    apple: "/favicon-circle.png",
   },
   title: {
     default: "Dr. Ajay Kumar | Surgical Oncologist (MBBS, MS, M.Ch. - BHU)",
