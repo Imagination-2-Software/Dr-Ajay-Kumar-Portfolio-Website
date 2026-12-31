@@ -52,7 +52,7 @@ export default function AppointmentPage() {
                 {VISITING_DAYS.map((item) => (
                   <div
                     key={item.hospital}
-                    className="border-b border-slate-200 pb-4 last:border-b-0 last:pb-0"
+                    className="not-last:border-b border-slate-200 not-last:pb-4"
                   >
                     <p className="flex items-start gap-2 text-sm font-bold text-[#0a2240]">
                       <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#14468c]" />

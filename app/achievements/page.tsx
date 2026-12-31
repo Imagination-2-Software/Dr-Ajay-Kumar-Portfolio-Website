@@ -218,7 +218,7 @@ export default function AchievementsPage() {
                         index === 0 || index === 1 || index === 5 || index === 7 || index === 8 || index === 9 || index === 11 || index === 12 || index === 15 || index === 16 || index === 17 || index === 18 || index === 19
                           ? "aspect-[3/4.4]"
                           : index === 10
-                            ? "aspect-[21/10]"
+                            ? "aspect-21/10"
                             : "aspect-[4/3.2]"
                       }`}
                     >

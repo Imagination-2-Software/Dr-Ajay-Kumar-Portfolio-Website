@@ -164,7 +164,7 @@ function NewsCard({
       rel="noopener noreferrer"
       tabIndex={isDuplicate ? -1 : 0}
       aria-hidden={isDuplicate ? true : undefined}
-      className={`group flex h-[270px] w-[300px] shrink-0 flex-col justify-between rounded-2xl p-6 text-white shadow-md transition-transform duration-300 hover:-translate-y-1 sm:w-[320px] ${item.bgClass}`}
+      className={`group flex h-67.5 w-75 shrink-0 flex-col justify-between rounded-2xl p-6 text-white shadow-md transition-transform duration-300 hover:-translate-y-1 sm:w-[320px] ${item.bgClass}`}
     >
       {/* Top: Publication Name & Logo */}
       <div className="flex items-start justify-between gap-3">
