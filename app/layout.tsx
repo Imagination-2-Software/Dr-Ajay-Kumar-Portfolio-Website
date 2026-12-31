@@ -8,6 +8,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import GsapRevealProvider from "@/components/GsapRevealProvider";
 
 const serif = Cormorant_Garamond({
   subsets: ["latin"],
@@ -66,6 +67,7 @@ export default function RootLayout({
     >
       <body className="flex min-h-screen flex-col bg-white text-slate-800">
         <Navbar />
+        <GsapRevealProvider />
         <main className="flex-1">{children}</main>
         <Footer />
         <WhatsAppButton />
