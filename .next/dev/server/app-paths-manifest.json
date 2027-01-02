@@ -1,5 +1,11 @@
 {
-  "/achievements/page": "app/achievements/page.js",
+  "/admin/appointments/page": "app/admin/appointments/page.js",
+  "/admin/contacts/page": "app/admin/contacts/page.js",
+  "/admin/page": "app/admin/page.js",
+  "/api/admin/stats/route": "app/api/admin/stats/route.js",
+  "/api/appointments/route": "app/api/appointments/route.js",
+  "/api/enquiries/route": "app/api/enquiries/route.js",
   "/api/facebook-reels/route": "app/api/facebook-reels/route.js",
+  "/appointment/page": "app/appointment/page.js",
   "/page": "app/page.js"
 }

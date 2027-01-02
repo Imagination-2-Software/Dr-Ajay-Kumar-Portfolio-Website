@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import AdminShell from "@/components/admin/AdminShell";
-import { Search } from "lucide-react";
+import { Loader2, Search } from "lucide-react";
 
 interface AppointmentRow {
   id: string;
@@ -16,7 +16,7 @@ interface AppointmentRow {
   preferred_time: string;
   reason: string;
   message: string | null;
-  status: "Pending" | "Confirmed" | "Cancelled";
+  status: "pending" | "confirmed" | "cancelled";
   created_at: string;
 }
 
@@ -28,6 +28,17 @@ export default function AdminAppointmentsPage() {
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("All");
   const [accessToken, setAccessToken] = useState<string | null>(null);
+  const [updatingIds, setUpdatingIds] = useState<Set<string>>(new Set());
+  const [toast, setToast] = useState<{
+    type: "success" | "error";
+    message: string;
+  } | null>(null);
+
+  useEffect(() => {
+    if (!toast) return;
+    const timer = setTimeout(() => setToast(null), 3500);
+    return () => clearTimeout(timer);
+  }, [toast]);
 
   const loadAppointments = useCallback(async (token: string) => {
     try {
@@ -62,20 +73,61 @@ export default function AdminAppointmentsPage() {
     });
   }, [loadAppointments, router]);
 
-  async function updateStatus(id: string, status: AppointmentRow["status"]) {
-    const headers: HeadersInit = {
-      "Content-Type": "application/json",
-      ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
-    };
-    const res = await fetch("/api/appointments", {
-      method: "PATCH",
-      headers,
-      body: JSON.stringify({ id, status }),
+  async function updateStatus(id: string, newStatus: AppointmentRow["status"]) {
+    if (updatingIds.has(id)) return;
+
+    setUpdatingIds((prev) => {
+      const next = new Set(prev);
+      next.add(id);
+      return next;
     });
-    if (res.ok) {
+
+    try {
+      const headers: HeadersInit = {
+        "Content-Type": "application/json",
+        ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
+      };
+      const res = await fetch("/api/appointments", {
+        method: "PATCH",
+        headers,
+        cache: "no-store",
+        body: JSON.stringify({ id, status: newStatus }),
+      });
+
+      const json = await res.json().catch(() => null);
+
+      if (!res.ok || !json?.success) {
+        setToast({
+          type: "error",
+          message: json?.error || "Failed to update appointment status.",
+        });
+        return;
+      }
+
+      const savedStatus = (json.appointment?.status ?? newStatus) as AppointmentRow["status"];
       setRows((prev) =>
-        prev.map((r) => (r.id === id ? { ...r, status } : r))
+        prev.map((r) => (r.id === id ? { ...r, status: savedStatus } : r))
       );
+
+      const successMessage =
+        savedStatus === "confirmed"
+          ? "Appointment confirmed successfully."
+          : savedStatus === "cancelled"
+            ? "Appointment cancelled successfully."
+            : "Appointment status updated to Pending.";
+
+      setToast({ type: "success", message: successMessage });
+    } catch {
+      setToast({
+        type: "error",
+        message: "Network error while updating appointment status.",
+      });
+    } finally {
+      setUpdatingIds((prev) => {
+        const next = new Set(prev);
+        next.delete(id);
+        return next;
+      });
     }
   }
 
@@ -87,7 +139,9 @@ export default function AdminAppointmentsPage() {
         r.patient_name.toLowerCase().includes(q) ||
         r.phone.toLowerCase().includes(q) ||
         r.hospital.toLowerCase().includes(q);
-      const matchesStatus = statusFilter === "All" || r.status === statusFilter;
+      const matchesStatus =
+        statusFilter === "All" ||
+        r.status.toLowerCase() === statusFilter.toLowerCase();
       return matchesSearch && matchesStatus;
     });
   }, [rows, search, statusFilter]);
@@ -97,6 +151,19 @@ export default function AdminAppointmentsPage() {
       title="Appointments"
       subtitle="Manage patient appointment requests from Supabase"
     >
+      {toast && (
+        <div
+          role="status"
+          className={`mb-4 rounded border px-4 py-3 text-sm font-medium ${
+            toast.type === "success"
+              ? "border-emerald-200 bg-emerald-50 text-emerald-800"
+              : "border-red-200 bg-red-50 text-red-700"
+          }`}
+        >
+          {toast.message}
+        </div>
+      )}
+
       {error && (
         <p className="mb-4 rounded border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
           {error}
@@ -120,9 +187,9 @@ export default function AdminAppointmentsPage() {
           className="rounded border border-slate-300 px-3 py-2 text-sm focus:border-[#14468c] focus:outline-none"
         >
           <option value="All">All Statuses</option>
-          <option value="Pending">Pending</option>
-          <option value="Confirmed">Confirmed</option>
-          <option value="Cancelled">Cancelled</option>
+          <option value="pending">Pending</option>
+          <option value="confirmed">Confirmed</option>
+          <option value="cancelled">Cancelled</option>
         </select>
       </div>
 
@@ -171,20 +238,26 @@ export default function AdminAppointmentsPage() {
                       {item.reason}
                     </td>
                     <td className="px-4 py-3">
-                      <select
-                        value={item.status}
-                        onChange={(e) =>
-                          updateStatus(
-                            item.id,
-                            e.target.value as AppointmentRow["status"]
-                          )
-                        }
-                        className="rounded border border-slate-300 bg-white px-2.5 py-1 text-xs font-medium text-slate-700"
-                      >
-                        <option value="Pending">Pending</option>
-                        <option value="Confirmed">Confirmed</option>
-                        <option value="Cancelled">Cancelled</option>
-                      </select>
+                      <div className="flex items-center gap-2">
+                        <select
+                          value={item.status.toLowerCase()}
+                          disabled={updatingIds.has(item.id)}
+                          onChange={(e) =>
+                            updateStatus(
+                              item.id,
+                              e.target.value as AppointmentRow["status"]
+                            )
+                          }
+                          className="rounded border border-slate-300 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 disabled:cursor-not-allowed disabled:opacity-60"
+                        >
+                          <option value="pending">Pending</option>
+                          <option value="confirmed">Confirmed</option>
+                          <option value="cancelled">Cancelled</option>
+                        </select>
+                        {updatingIds.has(item.id) && (
+                          <Loader2 className="h-3.5 w-3.5 animate-spin text-[#14468c]" />
+                        )}
+                      </div>
                     </td>
                   </tr>
                 ))

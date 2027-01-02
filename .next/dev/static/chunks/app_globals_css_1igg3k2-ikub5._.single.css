@@ -93,6 +93,7 @@
     --color-amber-500: #f99c00;
     --color-emerald-50: #ecfdf5;
     --color-emerald-100: #d0fae5;
+    --color-emerald-200: #a4f4cf;
     --color-emerald-800: #005f46;
     --color-teal-50: #f0fdfa;
     --color-teal-200: #96f7e4;
@@ -181,6 +182,7 @@
       --color-amber-500: lab(72.7183% 31.8672 97.9407);
       --color-emerald-50: lab(97.8462% -6.94963 1.85487);
       --color-emerald-100: lab(94.9004% -17.0769 5.63836);
+      --color-emerald-200: lab(90.2247% -31.039 9.47084);
       --color-emerald-800: lab(35.3675% -33.1188 8.04002);
       --color-teal-50: lab(98.3189% -4.74921 -.111723);
       --color-teal-200: lab(90.7612% -33.1343 -.542295);
@@ -742,6 +744,10 @@
     display: table;
   }
 
+  .aspect-21\/10 {
+    aspect-ratio: 21 / 10;
+  }
+
   .aspect-\[3\/4\.2\] {
     aspect-ratio: 3 / 4.2;
   }
@@ -768,10 +774,6 @@
 
   .aspect-\[16\/10\] {
     aspect-ratio: 16 / 10;
-  }
-
-  .aspect-\[21\/10\] {
-    aspect-ratio: 21 / 10;
   }
 
   .aspect-video {
@@ -858,16 +860,16 @@
     height: calc(var(--spacing) * 36);
   }
 
+  .h-67\.5 {
+    height: calc(var(--spacing) * 67.5);
+  }
+
   .h-72 {
     height: calc(var(--spacing) * 72);
   }
 
   .h-96 {
     height: calc(var(--spacing) * 96);
-  }
-
-  .h-\[270px\] {
-    height: 270px;
   }
 
   .h-\[300px\] {
@@ -1008,6 +1010,10 @@
 
   .w-72 {
     width: calc(var(--spacing) * 72);
+  }
+
+  .w-75 {
+    width: calc(var(--spacing) * 75);
   }
 
   .w-96 {
@@ -1481,6 +1487,10 @@
 
   .border-\[\#FF9933\] {
     border-color: #f93;
+  }
+
+  .border-emerald-200 {
+    border-color: var(--color-emerald-200);
   }
 
   .border-red-200 {
@@ -2356,10 +2366,6 @@
     padding-bottom: calc(var(--spacing) * 3);
   }
 
-  .pb-4 {
-    padding-bottom: calc(var(--spacing) * 4);
-  }
-
   .pb-8 {
     padding-bottom: calc(var(--spacing) * 8);
   }
@@ -2968,6 +2974,15 @@
     user-select: none;
   }
 
+  .not-last\:border-b:not(:last-child) {
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: 1px;
+  }
+
+  .not-last\:pb-4:not(:last-child) {
+    padding-bottom: calc(var(--spacing) * 4);
+  }
+
   @media (hover: hover) {
     :is(:where(.group):hover .group-hover\:pointer-events-auto) {
       pointer-events: auto;
@@ -3032,15 +3047,6 @@
 
   .first\:pt-0:first-child {
     padding-top: 0;
-  }
-
-  .last\:border-b-0:last-child {
-    border-bottom-style: var(--tw-border-style);
-    border-bottom-width: 0;
-  }
-
-  .last\:pb-0:last-child {
-    padding-bottom: 0;
   }
 
   @media (hover: hover) {
@@ -3234,6 +3240,10 @@
     --tw-scale-y: 95%;
     --tw-scale-z: 95%;
     scale: var(--tw-scale-x) var(--tw-scale-y);
+  }
+
+  .disabled\:cursor-not-allowed:disabled {
+    cursor: not-allowed;
   }
 
   .disabled\:opacity-40:disabled {

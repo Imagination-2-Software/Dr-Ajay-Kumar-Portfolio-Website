@@ -111,19 +111,48 @@ export async function PATCH(request: Request) {
   }
   const adminClient = auth.db;
 
-  const { id, status } = await request.json();
-  if (!id || !["Pending", "Confirmed", "Cancelled"].includes(status)) {
-    return NextResponse.json({ error: "Invalid payload" }, { status: 400 });
+  try {
+    const body = await request.json();
+    const rawId = body?.id;
+    const id =
+      typeof rawId === "number" && Number.isFinite(rawId)
+        ? rawId
+        : typeof rawId === "string" && rawId.trim().length > 0
+          ? rawId.trim()
+          : null;
+    const status =
+      typeof body?.status === "string" ? body.status.toLowerCase() : "";
+
+    if (id === null || !["pending", "confirmed", "cancelled"].includes(status)) {
+      return NextResponse.json(
+        { error: "Invalid appointment ID or status." },
+        { status: 400 }
+      );
+    }
+
+    const { data, error } = await adminClient
+      .from("appointments")
+      .update({ status })
+      .eq("id", id)
+      .select("id, status")
+      .single();
+
+    if (error) {
+      return NextResponse.json(
+        { error: error.message || "Failed to update appointment status." },
+        { status: 500 }
+      );
+    }
+
+    if (!data || String(data.id) !== String(id) || data.status !== status) {
+      return NextResponse.json(
+        { error: "Appointment not found or update failed." },
+        { status: 404 }
+      );
+    }
+
+    return NextResponse.json({ success: true, appointment: data });
+  } catch {
+    return NextResponse.json({ error: "Invalid request." }, { status: 400 });
   }
-
-  const { error } = await adminClient
-    .from("appointments")
-    .update({ status })
-    .eq("id", id);
-
-  if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
-  }
-
-  return NextResponse.json({ success: true });
 }

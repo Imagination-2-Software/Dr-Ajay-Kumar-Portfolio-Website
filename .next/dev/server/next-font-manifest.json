@@ -1,6 +1,21 @@
 {
   "app": {
-    "[project]/app/achievements/page": [
+    "[project]/app/admin/appointments/page": [
+      "static/media/6f3ab718e3727c1a-s.p.3huc2loe0ie8a.woff2",
+      "static/media/d8aeca813a9ab546-s.p.18rizl4rsrl42.woff2",
+      "static/media/a582cd8757547b1f-s.p.2oqonvbxcl6a7.woff2"
+    ],
+    "[project]/app/admin/contacts/page": [
+      "static/media/6f3ab718e3727c1a-s.p.3huc2loe0ie8a.woff2",
+      "static/media/d8aeca813a9ab546-s.p.18rizl4rsrl42.woff2",
+      "static/media/a582cd8757547b1f-s.p.2oqonvbxcl6a7.woff2"
+    ],
+    "[project]/app/admin/page": [
+      "static/media/6f3ab718e3727c1a-s.p.3huc2loe0ie8a.woff2",
+      "static/media/d8aeca813a9ab546-s.p.18rizl4rsrl42.woff2",
+      "static/media/a582cd8757547b1f-s.p.2oqonvbxcl6a7.woff2"
+    ],
+    "[project]/app/appointment/page": [
       "static/media/6f3ab718e3727c1a-s.p.3huc2loe0ie8a.woff2",
       "static/media/d8aeca813a9ab546-s.p.18rizl4rsrl42.woff2",
       "static/media/a582cd8757547b1f-s.p.2oqonvbxcl6a7.woff2"
